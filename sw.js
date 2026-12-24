@@ -1,5 +1,5 @@
-const NAME = 'two-desks-220f7460f8'
-const FILES = ["./","assets/index-3y3hAFun.js","assets/index-CeBwdJeX.css","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest"]
+const NAME = 'two-desks-85d004e7ad'
+const FILES = ["./","assets/index-DfJwM6L3.js","assets/index-CeBwdJeX.css","icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest"]
 const FONTS = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap'
 
 async function saveFonts(cache) {
