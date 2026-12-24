@@ -70,7 +70,7 @@ export const story: Story<Fact> = {
       docs: ['ledger'],
       body: [
         'Senator Ada Calloway has the Ledger story on her desk with two words underlined: “according to.” She’s wearing her reading glasses and, for television, one earring. Rosa is looking for the other.',
-        { when: { f: 'family', is: 'first' }, text: '“I spoke to her daughter,” the Senator says. “She was very composed. I don’t think she’ll be composed on Thursday.”' },
+        { when: { f: 'family', is: 'first' }, text: '“I spoke to her daughter,” the Senator says. “She was very composed. I don’t think she’ll be composed at the funeral.”' },
         { when: { f: 'family', is: 'late' }, text: '“Has anybody talked to the family?” she asks. Luis is on his way, you say. She writes something down.' },
         { when: { f: 'family', is: 'missed' }, text: '“Has anybody talked to the family?” she asks. Not yet, you say. There’s an email from Luis about it that you haven’t answered. She writes something down.' },
         '“So. They’re going to ask me if a computer killed that woman. What do I say?”',
@@ -100,7 +100,7 @@ export const story: Story<Fact> = {
           id: 'careful', label: '“A woman has died and we don’t know why yet. I’ve asked the hospital to keep every record.”', set: { line: 'careful' },
           result: [
             'She says it exactly, and then, because she’s good at this, she waits. The anchor asks if AI is to blame. “I’ve told you what I know,” the Senator says.',
-            'It isn’t the clip anyone shares. The member for the next district over says “killer algorithm” and gets the national sites.',
+            'It isn’t the clip anyone shares. A congressman from the next district over says “killer algorithm” and gets the national sites.',
             { when: { f: 'family', is: 'missed' }, text: 'The line about records is true by ten minutes. You called the hospital at 4:50, from the hall.', else: 'You make sure the hospital has the request in writing before she’s out of the chair. If she says she’s asked, she has to have asked.' },
           ],
         },
@@ -196,6 +196,7 @@ export const story: Story<Fact> = {
       id: 'gap', day: 'Tuesday, January 5', time: '5:40 p.m.', place: 'Priya’s doorway', title: 'The last line',
       docs: ['facts'],
       body: [
+        'Back up a few hours. It’s twenty to six, and the page hasn’t gone up to the Senator yet.',
         '“It needs a last line,” Priya says. “She’ll be asked how solid this is, and I’d like her to have an answer.”',
         'She holds the page out to you. There’s room for one sentence.',
       ],
@@ -245,7 +246,7 @@ export const story: Story<Fact> = {
       body: [
         '“There’s a thing,” Wen says. You’ve just said the Senator should see the analysis. It’s the best anyone has written about this, including the companies.',
         '“My fellowship. The foundation that pays me also funds the campaign for the big AI bill. I’m not supposed to work on things my funder has an interest in. I don’t know if this counts. I should have said it on Monday.”',
-        'It’s a hospital, not the bill. But by spring, everyone will be saying they’re the same thing.',
+        'The paper’s about a hospital, not the bill. But by spring, people will be selling the bill as the answer to the hospital.',
       ],
       ask: 'What do you do?',
       options: [
@@ -258,7 +259,7 @@ export const story: Story<Fact> = {
       id: 'phone', day: 'Thursday, January 7', time: '2:10 p.m.', place: 'Outside the Senate chamber', title: 'Six minutes',
       docs: ['luis2'],
       body: [
-        { when: { f: 'bBroadband', is: true }, text: 'The Senator signed the broadband letter this morning, with both counties right. For about three hours, it was a good day.', else: 'The broadband letter was this morning. Priya wrote the memo herself, at eleven last night. She hasn’t mentioned it, which is how you know.' },
+        { when: { f: 'bBroadband', is: true }, text: 'The Senator signed the broadband letter this morning, with the right county in it, both times. For about three hours, it was a good day.', else: 'The broadband letter was this morning. Priya wrote the memo herself, at eleven last night. She hasn’t mentioned it, which is how you know.' },
         { when: { f: 'bLuis', is: true }, text: 'Your phone buzzes. Luis, keeping his word: a photo, and underneath it, what he hasn’t confirmed.', else: 'Your phone buzzes. It’s a photo from Luis. You haven’t spoken since Monday. “Tried you yesterday,” it says. “You need this.”' },
         'The approval step was off. Eleven days before Ruth Amsel died, somebody at the hospital turned it off, on paper.',
         'The Senator finishes a floor speech on the farm loan office at 2:24, and at 2:30 she walks straight into a line of cameras. Marcus is beside you. “She’ll walk from the cloakroom to the microphones. That’s six minutes if she’s slow.” Priya’s phone goes to voicemail.',
@@ -313,7 +314,7 @@ export const story: Story<Fact> = {
         { when: { any: [{ f: 'after', is: 'later' }, { f: 'after', is: 'never' }] }, text: 'The Ledger is on the desk, folded so that the headline shows. She doesn’t mention it. She moves it a few inches to the left, to make room for your notes.' },
         { when: { f: 'after', is: 'now' }, text: 'The Ledger is on the desk. The correction is in the fourth paragraph, in her words. She’s underlined it. You can’t tell if that’s good.' },
         { when: { f: 'mGrant', is: true }, text: '“Channel 9 found the grant letter,” she says. “I told them I’d signed it and I’d do it again, and I’d ask harder questions. I could say that because I’d had two days to think about it.”', else: '“Channel 9 found a letter I signed in 2023,” she says. “For the grant that bought the thing. I’d forgotten. They asked me on the steps.” She looks at you. “It was in your notes, Priya says. It just wasn’t on my page.”' },
-        { when: { f: 'mBill', is: true }, text: '“Leadership’s called twice. They want my name on the big bill, because of Harlan. I told them it doesn’t cover Harlan. There was a very long silence.”', else: '“Leadership’s called twice. They want my name on the big AI bill, because of Harlan. They say it would have stopped this. Would it?” You tell her now: no. It covers companies that train the largest models. “That would’ve been good to have yesterday,” she says.' },
+        { when: { f: 'mBill', is: true }, text: '“Leadership’s called twice. They want my name on the big bill, because of Harlan. I told them it doesn’t cover Harlan. There was a very long silence.”', else: '“Leadership’s called twice. They want my name on the big AI bill, because of Harlan. They say it would have stopped this. Would it?” You tell her that it wouldn’t have, because it only covers companies that train the largest models. “That would’ve been good to have yesterday,” she says.' },
         { when: { f: 'mOthers', is: true }, text: '“And I talked to the hospital association,” she says. “Nineteen hospitals. They won’t tell me how many had the check turned off. They said it in a way that means it isn’t none.”' },
         { when: { f: 'bState', is: true }, text: 'You have the state lawyer’s advice in your notes: get the logs kept, in writing, by everybody, including the vendor.' },
         { when: { f: 'bJoanne', is: true }, text: 'At the bottom of your notes, in your own handwriting: “They told her she was next on the list.”' },
@@ -333,7 +334,7 @@ export const story: Story<Fact> = {
       },
       options: [
         { id: 'bill', label: 'Introduce a hospital AI safety bill Monday, while the whole state is watching.', set: { advice: 'bill' }, result: ['“What does it say?” she asks. You tell her it could require a human to approve every change. “They had that. They turned it off.”', 'She lets you start. It goes in the queue as four sentences. It comes back on Tuesday as nine questions, and you can answer two. But there’s a file now, with her name on it.'] },
-        { id: 'letter', label: 'Send letters today asking the hospital, Corvane, and Halden to keep their records and logs.', set: { advice: 'letter' }, result: ['She reads the draft twice and changes “demand” to “ask.” “I can’t demand,” she says. “I’m one senator, and I’m not a chair. They’ll know that. You should too.”', 'She signs three. It makes a small story on page six. But now there are three sets of lawyers who can’t say nobody asked. Nobody’s drafting anything.'] },
+        { id: 'letter', label: 'Send letters today asking the hospital, Corvane, and Halden to keep their records and logs.', set: { advice: 'letter' }, result: ['She reads the draft twice and changes “demand” to “ask.” “I can’t demand,” she says. “I’m one senator, and I’m not a chair. They’ll know that. You should too.”', 'She signs three. It makes a small story on page six. There are three sets of lawyers now who can’t say nobody asked. There’s still no bill, and nobody’s writing one.'] },
         { id: 'notyet', label: 'Not yet. Name what would change that: the logs, or the state’s first findings. Look again February 1.', set: { advice: 'notyet' }, result: ['She writes FEB 1 on last year’s calendar, crosses it out, and finds this year’s. “I can say ‘not yet’ if I can say what I’m waiting for,” she says. “People will put up with a date.”', 'A senator from the next state introduces a bill on Monday. It has a good name. Rosa sends you the link.'] },
         { id: 'cosponsor', label: 'Put her name on the big AI bill now, while leadership needs her, and ask them to add hospitals later.', set: { advice: 'cosponsor' }, result: ['“Later,” she says, tasting it. Leadership is delighted. They say adding hospitals is “absolutely part of the conversation.”', 'You ask which section. They say they’ll circle back. Her name goes out in a release at nine that night, above a quotation about Harlan that she hasn’t seen.'] },
       ],
@@ -382,7 +383,7 @@ export const story: Story<Fact> = {
     },
     {
       id: 'trusted', title: 'Walk with me', when: { all: [{ f: 'sure', is: 'bounded' }, { f: 'ticket', is: 'tell' }, { not: blamed }] },
-      text: ['On February 1 the Senator opens this year’s calendar and asks what you know, what you don’t, and what it would take. She writes down all three.', { when: { any: [{ f: 'advice', is: 'letter' }, { f: 'advice', is: 'notyet' }] }, text: 'Another senator got a clip out of Harlan. Yours didn’t, and she hasn’t brought it up.' }, 'Nobody outside the building could tell you what you did this month. Joanne Amsel still doesn’t know why her mother died, and neither do you.', 'But when the Senator comes off the floor now, she looks for you before she looks for the cameras.'],
+      text: [{ when: { f: 'advice', is: 'letter' }, text: 'On the first of February the Senator asks what the letters got you, what you still don’t know, and what it would take. She writes down all three.', else: 'On February 1 the Senator opens this year’s calendar and asks what you know, what you don’t, and what it would take. She writes down all three.' }, { when: { any: [{ f: 'advice', is: 'letter' }, { f: 'advice', is: 'notyet' }] }, text: 'Somebody else got a clip out of Harlan. Your senator didn’t, and she hasn’t brought it up.' }, 'Nobody outside the building could tell you what you did this month. Joanne Amsel still doesn’t know why her mother died, and neither do you.', 'But when the Senator comes off the floor now, she looks for you before she looks for the cameras.'],
     },
     {
       id: 'useful', title: 'Useful, so far', when: { all: [] },

@@ -65,7 +65,7 @@ export const docs: Record<string, Doc> = {
       'The calendar shows seven blocks. You have four. The calendar is aspirational.',
       'Broadband memo is due to Priya at 4.',
       'The defense advisor wants you for export controls. She says it’s twenty minutes. It’s never twenty minutes.',
-      'Neil Ostrander called twice. He used to have your job. He now has a nicer coat.',
+      'Neil Ostrander called twice. He had your job before Doug did. He now has a nicer coat.',
     ],
   },
   luis2: {

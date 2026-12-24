@@ -58,7 +58,7 @@ export const story: Story<Fact> = {
           id: 'senator', label: 'Use his old paper and sign it Senator Brandvold: three questions, and a request that Halcyon keep its records.', set: { head: 'senator' },
           result: [
             '“It’s a bit plain,” the Senator says. It’s on the paper he’s used for eleven years. He signs it.',
-            'It can’t make anyone answer. But it’s dated, it asks them to keep everything about how Meridian-4 was tested, and nobody can say it came from someone who didn’t exist yet.',
+            'It can’t make anyone answer. But it’s dated, it asks them to keep everything about how Meridian-4 was tested, and nobody can say it came from a chairman who isn’t one yet.',
           ],
         },
         {
@@ -171,7 +171,7 @@ export const story: Story<Fact> = {
     {
       id: 'circle', day: 'Tuesday, January 5', time: '7:30 p.m.', place: 'The Senator’s office', title: 'What’ve you got?',
       body: [
-        'He’s eating a sandwich over a map of ferry routes. He looks up, and he knows. People who are good with voters can always tell when you’ve got something.',
+        'It’s still the same evening. He’s eating a sandwich over a map of ferry routes. He looks up, and he knows. People who are good with voters can always tell when you’ve got something.',
         { when: { f: 'reply', is: 'forward' }, text: '“That email,” he says. “I’ve been thinking about it all day. I told my wife about it.”', else: '“You’ve got something on Halcyon,” he says. “What’ve you got?”' },
         'He’s your boss. He has a right to know. He’s also having breakfast with four donors and a columnist at eight.',
       ],
@@ -285,10 +285,10 @@ export const story: Story<Fact> = {
       ],
     },
     {
-      id: 'letter', day: 'Thursday, January 7', time: '4:00 p.m.', place: 'The conference table', title: 'The first real letter',
+      id: 'letter', day: 'Thursday, January 7', time: '4:00 p.m.', place: 'The conference table', title: 'A letter with details',
       docs: ['draft', 'chart', 'rules'],
       body: [
-        'Cole has written one. He’s proud of it, rightly. It’s short, it’s sharp, and it asks for exactly the right thing.',
+        'Cole has written one, to Dr. Lena Voss, who runs Halcyon. He’s proud of it, rightly. It’s short, it’s sharp, and it asks for exactly the right thing.',
         { when: { f: 'qWho', is: true }, text: 'It asks for it by date and version. You think of the word you underlined on Tuesday. FIVE. That’s how many people have seen that version.', else: 'It asks for it by date and version. You look at the strip that Marsh cut off the bottom of the page. The missing strip had names on it, she’d said. You never asked how many.' },
         { when: { f: 'qBell', is: true }, text: 'There’s nothing in it about Bellwether’s contract, which R. has never seen, and which might matter more than the chart.' },
         'Nadia Frost already has half of this. Halcyon could start questioning its own people any day, whether or not there’s a letter on its desk.',
@@ -319,7 +319,7 @@ export const story: Story<Fact> = {
       ],
     },
     {
-      id: 'before', day: 'Thursday, January 7', time: '4:35 p.m.', place: 'The conference table', title: 'Before it goes', when: { not: { f: 'letter', is: 'briefing' } }, docs: ['draft'],
+      id: 'before', day: 'Thursday, January 7', time: '4:35 p.m.', place: 'The conference table', title: 'Before it goes', when: { not: { f: 'letter', is: 'briefing' } },
       body: [
         { when: { all: [{ f: 'letter', is: 'joint' }, { not: partners }] }, text: 'The draft’s on the table. You’ve crossed out Haverford’s signature line. Cole has gone to tell the Senator about his train.' },
         { when: partners, text: 'The draft’s on the table, with two signature lines and nobody’s signature. Cole has gone to tell the Senator about his train.' },
@@ -328,7 +328,7 @@ export const story: Story<Fact> = {
       ],
       ask: 'Is there?',
       options: [
-        { id: 'marsh', label: 'Helen Marsh, tonight, which means nothing goes out today.', set: { before: 'marsh' }, result: [
+        { id: 'marsh', label: 'Helen Marsh, tonight, even if that holds everything up.', set: { before: 'marsh' }, result: [
           { when: { f: 'letter', is: 'exact' }, text: 'She calls at 9 p.m. “Take out the date. Take out the version. Take out the score, for the love of God. You’ve drawn a map to my client’s desk.” What’s left asks for every test since the summer. Cole looks at the new version as though you’d shaved his dog.', else: 'She calls at 9 p.m. with one change. You’d written “elicitation gap.” “My client says that all the time,” she says. “Nobody else on that team does.” You’d picked it up on the phone without noticing. You take it out.' },
         ] },
         { id: 'lawyers', label: 'Senate Legal Counsel. Halcyon’s lawyers will go over every word, and a legal mistake would follow him.', set: { before: 'lawyers' }, result: ['They’re quick and careful. They fix how he describes his own title and move a comma. It’s now a legally perfect letter.', 'Nobody asked them if it could hurt anyone.'] },
@@ -350,10 +350,10 @@ export const story: Story<Fact> = {
         { when: { all: [{ f: 'letter', is: 'briefing' }, { f: 'oyelaran', is: 'told' }] }, text: 'You’d only asked about October once, out loud, across a table from Marguerite Oyelaran. Their slides arrive with the letter, for this afternoon’s friendly briefing. There are nine. October isn’t on any of them.' },
         { when: { all: [{ f: 'letter', is: 'briefing' }, { not: { f: 'oyelaran', is: 'told' } }] }, text: 'You hadn’t asked them about October. Nadia Frost had. Their slides arrive with the letter, for this afternoon’s friendly briefing. There are nine. October isn’t on any of them.' },
         { when: exposed, text: 'Then Helen Marsh calls. “They took my client’s laptop on Friday, and walked them out past the whole team. Administrative leave.”' },
-        { when: { all: [{ not: exposed }, { f: 'press', is: 'decline' }] }, text: 'Then Helen Marsh calls. “My client’s at work,” she says. “Bad coffee, boring meeting, wonderful. Halcyon asked the whole evaluation team some questions last week. After your call, mine was expecting it.”' },
+        { when: { all: [{ not: exposed }, { f: 'press', is: 'decline' }] }, text: 'Then Helen Marsh calls. “My client’s at work,” she says. “Bad coffee, boring meeting, wonderful. Halcyon asked the whole evaluation team some questions last week. After your call, my client was ready for it.”' },
         { when: { all: [{ not: exposed }, { not: { f: 'press', is: 'decline' } }] }, text: 'Then Helen Marsh calls. “My client’s at work,” she says. “Bad coffee, boring meeting, wonderful. Halcyon asked the whole evaluation team some questions last week, and they got the same answers from everyone.”' },
         { when: { all: [{ not: exposed }, { f: 'letter', is: 'broad' }] }, text: '“They’d had your letter for days by then,” she says. “There was a lawyer in the room, and she was very polite. It helps when they know somebody’s watching.”' },
-        { when: { all: [{ not: exposed }, { f: 'letter', is: 'joint' }] }, text: '“That was before your letter came,” she says. “There wasn’t a lawyer in the room, and it wasn’t polite.”' },
+        { when: { all: [{ not: exposed }, { f: 'letter', is: 'joint' }] }, text: '“They did it before your letter came,” she says. “There wasn’t a lawyer in the room, and it wasn’t polite.”' },
         { when: { all: [exposed, { f: 'letter', is: 'exact' }, { not: { f: 'before', is: 'marsh' } }] }, text: '“They looked up who’d opened version 3. It was five people. It took them, I’d think, about ten minutes. Your letter told them which file to look for.”' },
         { when: { f: 'reply', is: 'all' }, text: '“They’re calling it theft. Forty files. They’ve got the email where you asked for them. ‘Everything you have, today if you can.’”' },
         { when: { f: 'press', is: 'steer' }, text: '“They started with the Capitol Wire story. ‘A person familiar with the committee’s work.’ That was a kind thing to do for a reporter.”' },
@@ -371,7 +371,7 @@ export const story: Story<Fact> = {
         { id: 'own', label: 'Go to the Senator now. Tell him what happened, including the part that was us.', when: exposed, set: { final: 'own' }, result: ['It’s a hard ten minutes. You use the word “we” once, and then you go back and change it to “I.”', 'There’s less to do than you’d like. The law that covers people at private AI companies is a patchwork, and most of it isn’t yours. You can’t get them their job back. But the Senator calls Marsh himself, and asks what would help instead of telling her. “Nobody asks that,” she says to you later. “I nearly didn’t know what to say.”'] },
         { id: 'public', label: 'Get a statement out today: Halcyon is punishing an engineer for speaking to the Senate. It may back off if people are watching.', when: exposed, set: { final: 'public' }, result: ['Cole writes it in nine minutes. It’s stirring. The Senator reads it out on the steps.', 'Until this afternoon, Halcyon had a person on leave and a suspicion. Now it has a United States senator confirming it. Marsh doesn’t shout. “You might have called me,” she says. “It would have taken one minute.”'] },
         { id: 'quiet', label: 'Leave it with Marsh. She knows the law, and anything we do from here could make it worse.', when: exposed, set: { final: 'quiet' }, result: ['It’s partly true. You tell her to call if there’s anything you can do. She says that she will, in the voice of someone crossing out a number.', 'You don’t mention it to the Senator. He asks how the Halcyon thing is going. You say, slowly.'] },
-        { id: 'hold', label: 'Go to the briefing, but keep asking for the paper, and don’t answer their question about what prompted us.', when: { not: exposed }, set: { final: 'hold' }, result: ['You write back in three sentences. Yes to the briefing. We’d like the documents in writing all the same, starting with the October test and the reason it was thrown out. The third sentence is “Thank you.”', 'Then you write a page for the Senator, with two columns: what we can back up, and what we can’t. “R. may be wrong about the test” goes in the second one. He reads that line, then looks at you. “But they left it out,” he says. “They could’ve said, we ran one, it was bad, here’s why it didn’t count. Nobody made them say it.” That’s it. That’s what a bill on AI testing should fix.'] },
+        { id: 'hold', label: 'Go to the briefing, but keep asking for the paper, and don’t answer their question about what prompted us.', when: { not: exposed }, set: { final: 'hold' }, result: ['You write back in three sentences. Yes to the briefing. We’d like the documents in writing all the same, starting with the October test and the reason it was thrown out. The third sentence is “Thank you.”', 'Then you write a page for the Senator, with two columns: what we can back up, and what we can’t. “R. may be wrong about the test” goes in the second one. He reads that line, then looks at you. “But they left it out,” he says. “They could’ve said, we ran one, it was bad, here’s why it didn’t count. Nobody made them say it.” And there it is, the thing a bill on AI testing should fix.'] },
         { id: 'drop', label: 'Take the briefing, and tell Halcyon we’re satisfied. A spoiled test isn’t evidence, and R. may have got this one wrong.', when: { not: exposed }, set: { final: 'drop' }, result: ['It’s a good briefing. The slides are clear. Nobody leaves copies.', 'On the train home you realize what you didn’t ask. If the test was no good, why didn’t they run it again before they launched? There’s nobody to ask now. You said you were satisfied.'] },
         { id: 'hint', label: 'Tell Halcyon that isn’t enough. We’ve heard from people who were in the room, and we expect a full answer.', when: { not: exposed }, set: { final: 'hint' }, result: ['You felt it was firm. Marsh rings eleven minutes after it goes. “‘People who were in the room,’” she reads. “How many people do you think were in the room?”', 'Halcyon had asked everyone and got nowhere. Now it knows to ask again.'] },
       ],

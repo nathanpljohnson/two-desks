@@ -22,7 +22,7 @@ export const docs: Record<string, Doc> = {
     body: [
       'You don’t know me. I work on evaluations at Halcyon. I saw you’d been hired.',
       'What we said in November about Meridian-4 isn’t the whole story. There was an earlier test. It came out much worse and it was left out.',
-      'I have forty files. Tell me where to send them. I can do it before standup at ten.',
+      'I have forty files. Tell me where to send them. I can do it before my team meets at ten.',
       'I’m writing from my laptop at my desk so I have to be quick.',
       'R.',
     ],

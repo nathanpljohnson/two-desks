@@ -24,7 +24,7 @@ export const guide2: Guide<Fact2> = {
       { when: { f: 'prod', is: 'read' }, text: 'You and your staff are reading all sixty thousand pages.' },
       { when: { f: 'oyelaran', is: 'told' }, text: 'Oyelaran, Halcyon’s head of policy, learned in January you’d heard about October.' },
       { when: { all: [{ f: 'bOyelaran', is: true }, { not: { f: 'oyelaran', is: 'told' } }] }, text: 'Marguerite Oyelaran is Halcyon’s head of policy. You met in January.' },
-      { when: { f: 'bOyelaran', is: false }, text: 'Marguerite Oyelaran is Halcyon’s head of policy. You skipped her January briefing.' },
+      { when: { f: 'bOyelaran', is: false }, text: 'Marguerite Oyelaran speaks for Halcyon. You passed on her first briefing.' },
     ],
     blocks3: [
       'The hearing: how Halcyon tested Meridian-4. You’re drafting a testing bill, too.',

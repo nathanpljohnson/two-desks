@@ -5,7 +5,7 @@ import { bosses, faces, fixes, looks } from './cast.ts'
 export type Beat = { text: string; who?: string; because: number[] }
 
 const long = 175
-const says = '(?:says|asks|adds|reads|writes|goes on|tells)'
+const says = '(?:says|said|asks|asked|adds|reads|writes|goes on|tells)'
 
 const open = (text: string) => text.split('“').length !== text.split('”').length
 
@@ -50,7 +50,7 @@ export function speakers(pack: Pack, text: string) {
 
 export function beats(pack: Pack, scene: string, items: Line[], option?: string): Beat[] {
   const look = looks[pack.id][scene]
-  const voice = option === undefined ? look?.voice : (look?.voices?.[option] ?? look?.voice)
+  const voice = option === undefined ? look?.voice : option === '' ? undefined : (look?.voices?.[option] ?? look?.voice)
   const fix = Object.entries(fixes[pack.id])
   return items.flatMap(({ text, because }) => {
     let before: string | undefined

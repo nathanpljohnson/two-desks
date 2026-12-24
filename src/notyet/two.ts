@@ -77,7 +77,10 @@ export const scenes2: Scene<Fact2>[] = [
     body: [
       '“Last one,” says Dunn. “They have to report it, or what?”',
       'You’d thought of this as the boring question. It’s the one that decides who’ll ever read the bill.',
-      '“Some people put it on Medicare payments,” she says. “That gets everyone’s attention, and it belongs to the Finance Committee. Some make it a public health duty with a fine. That’s Health. Some give it to the Federal Trade Commission, which is Commerce, but the FTC mostly can’t touch a nonprofit, and your hospital’s a nonprofit. And some let people sue. If that’s most of the bill, it’s Judiciary.”',
+      '“Some people put it on Medicare payments,” she says. “That gets everyone’s attention, and it goes to the Finance Committee.”',
+      '“Some make it a public health duty, with a fine. That goes to Health.”',
+      '“Some give it to the Federal Trade Commission, and that goes to Commerce. But the FTC mostly can’t touch a nonprofit, and your hospital’s a nonprofit.”',
+      '“And some let people sue. If suing is most of the bill, it goes to Judiciary.”',
       'She waits. “I’m not telling you which.”',
     ],
     ask: 'What happens if they don’t report?',
@@ -136,9 +139,9 @@ export const scenes2: Scene<Fact2>[] = [
     body: [
       { when: { any: [{ f: 'cover', is: 'vendor' }, { f: 'cover', is: 'labs' }] }, text: '“You want the companies to report near misses,” says Glenn Addis. “They’ll only hear about them from our nurses. The day one of those turns up in a lawsuit, the nurses will stop.”', else: '“You want nurses to report near misses,” says Glenn Addis. “So do I. The day one of those turns up in a lawsuit, they’ll stop.”' },
       'He ran a hospital for nineteen years, and his tie has little ambulances on it.',
-      { when: { f: 'family', is: 'first' }, text: 'Joanne Amsel learned what happened to her mother from a newspaper. If every report’s secret, the next family won’t even get that.' },
-      { when: { f: 'family', is: 'late' }, text: 'Joanne Amsel learned what happened to her mother from two reporters. If every report’s secret, the next family won’t even get that.' },
-      { when: { f: 'family', is: 'missed' }, text: 'Joanne Amsel learned what happened to her mother from the television. If every report’s secret, the next family won’t even get that.' },
+      { when: { f: 'family', is: 'first' }, text: 'Joanne Amsel learned about the software from a newspaper. If every report’s secret, the next family won’t even get that.' },
+      { when: { f: 'family', is: 'late' }, text: 'Joanne Amsel learned about the software from two reporters. If every report’s secret, the next family won’t even get that.' },
+      { when: { f: 'family', is: 'missed' }, text: 'Joanne Amsel learned about the software from the television. If every report’s secret, the next family won’t even get that.' },
       '“If it’s confidential, I can bring you forty hospitals,” says Addis. “If it’s public, I’ll have to bring them to the other side. And leaving the name off won’t fix it. In a small hospital, there’s one nurse on that desk at night. Everybody knows who it was.”',
     ],
     ask: 'What do you offer?',
@@ -195,8 +198,8 @@ export const scenes2: Scene<Fact2>[] = [
     ask: 'What do you say?',
     options: [
       { id: 'take', label: 'Take it to the Senator and recommend yes. It’s only a study, but that bill is moving.', set: { tate: 'take' }, result: ['It’s done in a day. Rosa has her headline. The Senator reads section 22 twice.', { when: { f: 'advice', is: 'cosponsor' }, text: '“I signed in January for this?” she says. “It’s a study. I’ve asked for studies before. Do you know where they go?”', else: '“It’s a study,” she says. Yes. “I’ve asked for studies before. Do you know where they go?” She thinks about it, and signs on. “It’s a foot in the door,” she says. “Thanks for asking me.”' }, 'On Thursday the bill clears its committee, with Harlan in it. When you bring up the hospital bill on Friday, two different offices say to you, kindly, “Didn’t you get that already?”'] },
-      { id: 'words', label: 'Turn down the study, and ask them to change their definitions instead, by adding “or deployer.”', set: { tate: 'words' }, result: ['She looks at the two words for a while. She’s good. She sees it. “That would cover, like, everyone,” she says. It would cover whoever puts the thing to work. That’s the idea.', 'She takes it back to her boss. The answer’s no, but it’s a no with a phone call, from a person with a title. They now know there’s a hole in their bill, and that you know where.', 'That night Senator Tate thanks your boss, in an elevator, for considering section 22. “Considering what?” the Senator asks you. You explain. “That was mine to turn down,” she says.'] },
-      { id: 'pass', label: 'Thank her, and pass. A study would let people feel that this is finished.', set: { tate: 'pass' }, result: ['“Okay,” she says, puzzled. People don’t usually turn down a section.', { when: sidelined, text: 'You tell Priya. Priya asks if the Senator knows you turned it down. You realize she doesn’t, and that this is a familiar feeling, and you go upstairs.', else: 'You tell the Senator the same afternoon, before she can hear it from anyone. “You turned down a free section?” You explain. “Good,” she says. “But ask me first.” It was hers to turn down.' }] },
+      { id: 'words', label: 'Turn down the study yourself, and ask them to add “or deployer” to their definitions instead.', set: { tate: 'words' }, result: ['She looks at the two words for a while. She’s good. She sees it. “That would cover, like, everyone,” she says. It would cover whoever puts the thing to work. That’s the idea.', 'She takes it back to her boss. The answer’s no, but it’s a no with a phone call, from a person with a title. They now know there’s a hole in their bill, and that you know where.', 'That night Senator Tate thanks your boss, in an elevator, for considering section 22. “Considering what?” the Senator asks you. You explain. “That was mine to turn down,” she says.'] },
+      { id: 'pass', label: 'Thank her, and pass, right here in the hall. A study would let people feel that this is finished.', set: { tate: 'pass' }, result: ['“Okay,” she says, puzzled. People don’t usually turn down a section.', { when: sidelined, text: 'You tell Priya. Priya asks if the Senator knows you turned it down. You realize she doesn’t, and that this is a familiar feeling, and you go upstairs.', else: 'You tell the Senator the same afternoon, before she can hear it from anyone. “You turned down a free section?” You explain. “Good,” she says. “But ask me first.” It was hers to turn down.' }] },
     ],
   },
   {
@@ -306,7 +309,7 @@ export const endings2: Ending<Fact2>[] = [
     id: 'someone', title: 'Somebody else’s name', when: { all: [] },
     text: [
       { when: { f: 'keep', is: 'name' }, text: 'It’s Senator Carraway’s bill. It’s called the Harlan Act. Your senator is second.', else: 'It’s Senator Carraway’s bill. It’s called the Rural Care Technology Act. Your senator is second. There’s twelve million dollars in it.' },
-      'On the last Friday in April, the Health Committee posts a notice for a hearing in June. He called the chair himself. Twice. Jonah sends you a screenshot and, for once, no punctuation at all.',
+      'On the last Friday in April, the Health Committee posts a notice for a hearing in June. Carraway called the chair himself. Twice. Jonah sends you a screenshot and, for once, no punctuation at all.',
       { when: { f: 'nurse', is: 'owner' }, text: 'You read the draft again that night. Section 4 says that warnings have to go to a person with a name, and that staff have to be told when a safety step’s turned off. It came from a fire hall in Harlan, on the back of a sign-up sheet. Nobody who votes on it will know that.', else: 'You read the draft again that night. It’s a good reporting bill.' },
       { when: { f: 'nurse', is: 'ban' }, text: 'It says nobody may ever turn off the approval step. You think about Teresa Boyle, pressing Approve three hundred times a night without reading them.' },
       { when: { f: 'nurse', is: 'story' }, text: 'There’s nothing in it about a button that was still on the screen after someone had switched it off. You think about Teresa Boyle, pressing Deny.' },

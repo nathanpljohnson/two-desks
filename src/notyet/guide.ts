@@ -113,7 +113,7 @@ export const guide: Guide<Fact> = {
     statement: 'When a company says its product worked, check which product it means and who it doesn’t mention.',
     memo: 'Put the awkward fact in, like an old letter your boss signed, so she doesn’t hear it from a reporter.',
     gap: 'Name the exact thing you don’t know, because “this could change” gives your boss nothing to ask about.',
-    blocks: 'When you can’t get to something, tell whoever’s waiting on it, so they can plan without you.',
+    blocks: 'You can’t do everything on the list, so choose what gets skipped before the day chooses for you.',
     ostrander: 'You can hear out a lobbyist, but ask about his own client and write down what he doesn’t answer.',
     wen: 'Ask who pays an outside fellow before you hand out work, and take possible conflicts to the Ethics Committee.',
     phone: 'If it can’t wait and you can’t find your supervisor, tell the senator, then tell your supervisor you did.',

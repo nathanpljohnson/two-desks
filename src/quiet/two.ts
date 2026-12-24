@@ -58,7 +58,7 @@ export const scenes2: Scene<Fact2>[] = [
     ask: 'What do you tell her?',
     options: [
       { id: 'accept', label: 'Yes to both. The pages aren’t going anywhere, and an hour with the engineers will help you understand them.', set: { brief: 'accept' }, result: ['It’s a wonderful hour. They’re smart and funny and they draw on your whiteboard. The test in October used a version with no safety filters. The one Halcyon announced had them on.', 'You can’t quote any of it. And the request is on hold. You find out how long “while we’re talking” is. It’s as long as they’d like to talk.'] },
-      { id: 'terms', label: 'Take the engineers and refuse the hold. Tell her you’ll be writing down what they say, and sending it back for corrections.', set: { brief: 'terms' }, result: ['There’s a pause. “I had to ask,” says Oyelaran.', 'They come on Monday. “Configuration” turns out to mean the safety filters, and how many tries the tester gets. In October the filters were off, and there were a hundred tries. In the test Halcyon announced, the filters were on, and there were ten. It’s in your notes. Halcyon corrects the spelling of one name, and leaves the rest.'] },
+      { id: 'terms', label: 'Take the engineers and refuse the hold. Tell her you’ll be writing down what they say, and sending it back for corrections.', set: { brief: 'terms' }, result: ['There’s a pause. “I had to ask,” says Oyelaran.', 'They come the next morning. “Configuration” turns out to mean the safety filters, and how many tries the tester gets. In October the filters were off, and there were a hundred tries. In the test Halcyon announced, the filters were on, and there were ten. It’s in your notes. Halcyon corrects the spelling of one name, and leaves the rest.'] },
       { id: 'decline', label: 'No, even though we’d learn a lot. Whatever they want to tell us, they can put in writing.', set: { brief: 'decline' }, result: ['“That’s a shame,” she says, and she sounds like she means it.', 'It’s a clean position, and you’re proud of it. You write in the hearing memo that “configuration” means the version of the model. You’re pretty sure that’s what it means.'] },
     ],
   },
@@ -99,7 +99,7 @@ export const scenes2: Scene<Fact2>[] = [
     ask: 'What do you say?',
     options: [
       { id: 'informal', label: '“Just tell me informally. Nobody would know it came from you, and I’d know what to ask Halcyon for.”', set: { bell: 'informal' }, result: ['She wants to. She talks for ten minutes. Four days, two people. Halcyon picked which version they saw. She never knew there’d been an October test until Halcyon’s lawyers called her in January to ask what she’d heard.', 'It’s exactly what you need, and you can’t use a word of it. If anyone asks how you know, you’ve just made a promise you had no way to keep. You notice she never opened the folder.'] },
-      { id: 'friendly', label: '“Then we’ll subpoena you. Have your lawyer call me. You’d be testifying in public, and I’ll have to tell Roth.”', set: { bell: 'friendly' }, result: ['She closes her eyes for a second. “Thank you,” she says. It’s an odd thing to be thanked for.', 'It’s called a friendly subpoena. Roth raises an eyebrow, reads the reason, and lets the 72 hours run out on purpose. She’ll testify. Four days, two people, and Halcyon chose which version they saw. It’ll be in the record, under her own name, and it’s much harder to sue someone for answering a subpoena.'] },
+      { id: 'friendly', label: '“Then we’ll subpoena you. Have your lawyer call me. You’d be testifying in public, and I’ll have to tell Roth.”', set: { bell: 'friendly' }, result: ['She closes her eyes for a second. “Thank you,” she says. It’s an odd thing to be thanked for.', 'It’s called a friendly subpoena. Roth raises an eyebrow, reads the reason, and doesn’t object. She’ll testify. Four days, two people, and Halcyon chose which version they saw. It’ll be in the record, under her own name, and it’s much harder to sue someone for answering a subpoena.'] },
       { id: 'leave', label: '“Then keep to your agreement, even if it leaves a hole in our hearing. I don’t want you sued.”', set: { bell: 'leave' }, result: ['It’s correct. She picks the folder up again. “I thought you’d know how to do this,” she says. She isn’t being unkind.', 'It bothers you on the train. You look it up. There’s a page and a half about it in the manual on your shelf.'] },
     ],
   },
@@ -113,6 +113,7 @@ export const scenes2: Scene<Fact2>[] = [
       { when: { f: 'chart', is: 'hid' }, text: 'The Chairman has told four million people that Halcyon “knew their model was dangerous and hid it.”' },
       { when: { f: 'chart', is: 'wait' }, text: 'In January you told the Chairman that it might be nothing. He’s decided it isn’t.' },
       { when: { f: 'dSato', is: true }, text: 'You’ve got Dr. Sato in your notes from Monday. Too high isn’t the same as meaningless. And they could have run it again in a week.' },
+      'The test Halcyon announced wasn’t October’s test done over. It was a different one. Nobody ever ran October’s again with clean questions.',
       'The Chairman reads you a line from his opening statement. “A clean test, Dr. Voss! And you buried it.” He looks up. “I know it’s not a trial. I just like saying it.”',
     ],
     ask: 'What do you tell him?',
@@ -277,7 +278,8 @@ export const scenes2: Scene<Fact2>[] = [
         { when: { f: 'power', is: 'talk' }, text: 'Roth has it open on his phone already. You put your finger on the first sentence, the one that helps Halcyon, and say that you’d like to ask about both. “Together?” he says. Together.' },
         { when: { f: 'power', is: 'ambush' }, text: 'Roth reads it standing up. “It’s a good document,” he says. “I wish I’d been asked.” He takes a copy, and he leaves the door open behind him, which could mean anything.' },
         { when: { any: [{ f: 'power', is: 'trade' }, { f: 'power', is: 'vote' }] }, text: 'Roth reads it twice. He puts his finger on the first sentence, the one that helps Halcyon. “You’re showing me this part, too,” he says. Yes. “Okay,” he says. He sits down.' },
-        'Halcyon’s answer is only three lines long. The email is real. The team was under pressure. They should have run it again. “I’ve never seen one of these say ‘should have,’” says Dana.',
+        'Halcyon’s answer is only three lines long. “The email is real. The team was under pressure. We should have run it again.”',
+        '“I’ve never seen one of these say ‘should have,’” says Dana.',
         { when: { f: 'note', is: 'who' }, text: 'A second letter corrects what the witness said at 11:21 a.m. Neither one promises a new test.' },
         'Every reporter in town had those three lines an hour before you did. The story that night is about a company owning up, and the Chairman isn’t in it.',
       ] },
@@ -312,8 +314,8 @@ export const endings2: Ending<Fact2>[] = [
   {
     id: 'both', title: 'Exhibit 12', when: { all: [{ f: 'power', is: 'trade' }, { f: 'mail', is: 'both' }] },
     text: [
-      'It’s a staff memo, nineteen pages long, with two names on the cover. It quotes the email in full, on page four, with both sentences.',
-      '“Halcyon did not conceal a dangerous result,” it says. That’s Roth’s sentence, and you fought about it for a day. “It chose not to learn whether it had one, and it did not tell the public it had made that choice.” That one’s yours. He changed “refused” to “chose,” and he was right.',
+      'It’s a staff memo, nineteen pages long, with two names on the cover. The email is Exhibit 12, quoted in full, with both sentences.',
+      '“Halcyon did not conceal a dangerous result,” it says. That’s Roth’s sentence, and you fought about it for a day. “It chose not to learn whether it had one, and it did not tell the public it had made that choice.” That one’s yours. Roth changed “refused” to “chose,” and he was right.',
       'The bill leans on the government’s testing center. Nobody there has called you back since you signed Haverford’s letter.',
       'The Chairman introduces the Evaluation Integrity Act on the first Thursday in May. Haverford isn’t on it. But he shows up, and he stands at the back. “I’m only here for the ferry bill,” he tells you.',
     ],

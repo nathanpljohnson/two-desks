@@ -89,7 +89,7 @@ const moments: Debriefing<Fact>['moments'] = [
     ],
   },
   {
-    scene: 'letter', title: 'The first real letter',
+    scene: 'letter', title: 'A letter with details',
     record: [
       { when: { all: [{ f: 'letter', is: 'exact' }, { not: { f: 'before', is: 'marsh' } }] }, text: 'The date, the version and the score came from a page that five people had seen. The letter told Halcyon where to look.' },
       { when: { all: [{ f: 'letter', is: 'exact' }, { f: 'before', is: 'marsh' }] }, text: 'You nearly sent a map to R.’s desk. One phone call caught it.' },

@@ -110,6 +110,7 @@ export const fixes: Record<string, Record<string, string>> = {
     '“The delay possibly contributed': '',
   },
   'quiet-score': {
+    '“Chairman! What’s first?”': 'Nadia Frost',
     'They find a lawyer that night anyway.': 'Helen Marsh',
     'The next morning, an attorney': 'Helen Marsh',
     'The Senator isn’t thrilled.': '',
