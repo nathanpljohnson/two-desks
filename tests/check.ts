@@ -149,6 +149,7 @@ function checkChapter(pack: Pack, n: number, starts: State<F>[]) {
     assert.deepEqual(Object.keys(guide.lessons).sort(), [...ids].sort())
     assert.equal(new Set(Object.values(guide.lessons)).size, ids.length)
     assert.deepEqual(Object.values(guide.lessons).filter(t => words(t) > 20), [])
+    assert.deepEqual(Object.entries(guide.now).filter(([id, t]) => !ids.includes(id) || words(t) > 14), [])
     assert.deepEqual([...guide.top].sort(), debrief.moments.map(m => m.scene).sort())
     const bad = new Set<string>()
     for (const f of finals.slice(0, 1500)) {

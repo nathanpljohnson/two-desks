@@ -6,7 +6,8 @@ export const guide2: Guide<Fact2> = {
     want: [
       'In January, Ruth Amsel died waiting for a hospital transfer.',
       'The hospital had turned nurse approvals off. Its vendor, Corvane, suggested it.',
-      { when: { f: 'after', is: 'never' }, text: 'The Senator got that wrong on air, and you never told her.' },
+      { when: { all: [{ f: 'after', is: 'never' }, { not: { f: 'ticket', is: 'tell' } }] }, text: 'The Senator got that wrong on air, and you never told her.' },
+      { when: { all: [{ f: 'after', is: 'never' }, { f: 'ticket', is: 'tell' }] }, text: 'The Senator got that wrong on air. You told her weeks later.' },
       { when: { f: 'after', is: 'later' }, text: 'The Senator got that wrong on air. You told Priya, hours later.' },
       { when: { f: 'after', is: 'now' }, text: 'The Senator got that wrong on air. You told her right away.' },
       { when: { f: 'sure', is: 'hospital' }, text: 'The Senator blamed the hospital on camera, because you did.' },
@@ -95,6 +96,14 @@ export const guide2: Guide<Fact2> = {
       { when: { f: 'ruth', is: 'drop' }, text: 'You kept Ruth’s name off the bill, and didn’t ask Joanne.' },
     ],
   },
+  now: {
+    nurse: 'The nurse pressed Deny twice. The system moved Ruth down anyway.',
+    soft: 'Jonah says Senator Carraway’s “very interested.” Rosa wants to announce it.',
+    study: 'Tate’s aide is offering a hospital study in their bill. Nothing more.',
+    price: 'Carraway wants the lead, the name, and no money. She can keep one.',
+    ruth: 'Rosa wants Ruth’s name and photo on Monday’s announcement.',
+    review: 'The state says the delay “possibly contributed” to Ruth’s death.',
+  },
   lessons: {
     want: 'Before you ask for a draft, write down who must do what, by when, and what you haven’t decided.',
     cover: 'Test every definition against the case that started it, naming each organization: are they in or out?',
@@ -103,7 +112,7 @@ export const guide2: Guide<Fact2> = {
     blocks2: 'Ask an office what its boss needs, and ask an agency how many reports it could actually read.',
     secret: 'Decide separately whether the person reporting, the product, and the total count stay confidential.',
     inbox: 'Once your boss agrees, show a draft to the committee you’re hoping for while the text can still change.',
-    soft: 'Only a senator can commit a senator, but you don’t need his yes to announce your own boss’s plans.',
+    soft: 'Only a senator can commit a senator. To announce your own boss’s plans, you need her yes, not his.',
     study: 'An offer with your boss’s name on it is hers to turn down, even if you’re sure what she’ll say.',
     price: 'Give whoever can move the bill a reason to push it, and remember that allowing money isn’t providing it.',
     ruth: 'Ask the family about the name, the photograph, and the event separately, and accept any no.',

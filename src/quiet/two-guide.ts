@@ -101,6 +101,14 @@ export const guide2: Guide<Fact2> = {
       { when: { f: 'power', is: 'talk' }, text: 'You never sent a subpoena for the twenty withheld pages.' },
     ],
   },
+  now: {
+    match: 'R. found that 31 of October’s 100 questions were already public.',
+    invite: 'Dr. Voss, who runs Halcyon, says she can’t come on April 15.',
+    panel: 'Roth wants Grant Tolliver, who hates testing rules, as a witness.',
+    power: 'Halcyon is withholding twenty pages. Haverford is on a plane until nine.',
+    night: 'Halcyon’s testimony says outsiders examined every version that raised a concern.',
+    mail: 'The email: “Do not rerun until after launch.” Another line helps Halcyon.',
+  },
   lessons: {
     boxes: 'When documents arrive, read the index first, because a jump in the page numbers tells you what to ask for.',
     pause: 'Take the briefing when a company offers one, but don’t pause a document request to get it.',

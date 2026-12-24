@@ -27,6 +27,7 @@ export type Who<F extends string> = {
 
 export type Guide<F extends string> = {
   stand: Record<string, Block<F>[]>
+  now: Record<string, string>
   lessons: Record<string, string>
   top: string[]
 }

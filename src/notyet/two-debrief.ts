@@ -76,7 +76,7 @@ const moments: Debriefing<Fact2>['moments'] = [
     record: [
       { when: { f: 'tate', is: 'take' }, text: 'You took the offer to the Senator, and she decided. Harlan is in the bill that’s moving, as a study, and two offices think the problem’s been handled.' },
       { when: { f: 'tate', is: 'words' }, text: 'You asked for the two words that would have reached Harlan. They said no, and now they know why you asked. You’d also turned down the study without asking the Senator, and she heard about it from Senator Tate.' },
-      { when: { f: 'tate', is: 'pass' }, text: 'You turned down a section that was the Senator’s to turn down, and told her the same day.' },
+      { when: { f: 'tate', is: 'pass' }, text: 'You took the offer to the Senator and advised against it. She turned it down, and Harlan isn’t in the bill that’s moving.' },
       { when: { f: 'cTate', is: true }, text: 'You’d been to see that office in February. They’d filed you under “health.”' },
     ],
     views: [

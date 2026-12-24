@@ -106,6 +106,12 @@ export const guide: Guide<Fact> = {
       { when: { f: 'advice', is: 'cosponsor' }, text: 'Her name is on the big AI bill, which doesn’t cover hospitals.' },
     ],
   },
+  now: {
+    morning: 'A woman back home died waiting for a hospital bed.',
+    statement: 'Halden says its model “performed as designed.” Customers handle the setup.',
+    phone: 'Luis sent an unconfirmed memo: the hospital turned off nurse approval.',
+    ticket: 'A leaked ticket shows Corvane told the hospital how. The reporter’s deadline is six.',
+  },
   lessons: {
     morning: 'When someone has died, make sure the family hears from your office before the reporters call them.',
     line: 'A quote in a news story tells you what someone said, so don’t present it as what happened.',

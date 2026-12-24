@@ -222,7 +222,7 @@ export const who: Who<Fact2>[] = [
     notes: [
       { after: 'blocks2', when: { f: 'cTate', is: true }, text: 'You went to her office. They filed Harlan under “health.”' },
       { after: 'study', when: { f: 'tate', is: 'words' }, text: 'Her office said no to “or deployer,” but they saw the gap.' },
-      { after: 'study', when: { f: 'tate', is: 'pass' }, text: 'You turned down the hospital study her office offered.' },
+      { after: 'study', when: { f: 'tate', is: 'pass' }, text: 'Your senator turned down the hospital study her office offered.' },
     ],
   },
   {

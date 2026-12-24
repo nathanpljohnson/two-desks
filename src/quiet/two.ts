@@ -191,9 +191,9 @@ export const scenes2: Scene<Fact2>[] = [
       forecasts: ['Let it go', 'Object, and then forget it', 'Help us', 'Make everything harder'],
     },
     options: [
-      { id: 'ambush', label: 'Send it now. It’s allowed, Halcyon has stalled long enough, and we’d do well to have it moving by Monday.', set: { power: 'ambush' }, result: ['It goes at 4:51. Technically, it’s perfect.', 'Roth reads it in a grocery store. He doesn’t call you. He calls his boss, who’s just landed. By nine on Monday there’s an objection, in capital letters, and a note to every member on their side. You’ll have to hold a vote on Tuesday. You win it, twelve to ten, with only your own side. Halcyon has until April 26.'] },
+      { id: 'ambush', label: 'Send it now. It’s allowed, Halcyon has stalled long enough, and we’d do well to have it moving by Monday.', set: { power: 'ambush' }, result: ['It goes at 4:51. Technically, it’s perfect.', 'Roth reads it in a grocery store. He doesn’t call you. He calls his boss, who’s just landed. By nine on Monday there’s an objection, in capital letters, and a note to every member on their side. You’ll have to hold a vote on Tuesday. You win it, twelve to ten, with only your own side, after Senator Pruitt makes the Chairman ask him twice. Halcyon has until April 26.'] },
       { id: 'trade', label: 'Call Roth before he goes home. Offer to back something they want if they’ll let this one through.', set: { power: 'trade' }, result: [
-        { when: { f: 'dRoth', is: true }, text: '“The testing center,” you say. “Your three letters. We’ll sign the fourth.” There’s a long silence, and then a car door. “I’m coming back up,” says Roth.', else: '“What do you want?” you ask. It takes him a while, because nobody’s ever asked. It’s the government’s testing center. It won’t answer his boss’s letters. You could have known that a month ago. “Sign the next one with us,” he says.' },
+        { when: { f: 'dRoth', is: true }, text: '“The testing center,” you say. “Your three letters. We’ll sign the fourth.” There’s a long silence, and then a car door. “I’m coming back up,” says Roth.', else: '“What do you want?” you ask. It takes him a while, because nobody’s ever asked. It’s the government’s testing center, the one your bill leans on. It won’t answer his boss’s letters. You could have known that a month ago. “Sign the next one with us,” he says.' },
         { when: { f: 'roth', is: 'nothing' }, text: 'He makes you put it in writing. He makes you put a second thing in writing, too, about sharing drafts. “In January you told me it was all boxes,” he says. The Chairman grumbles, and he signs.' },
         { when: { all: [sour, { not: { f: 'roth', is: 'nothing' } }] }, text: 'He makes you put it in writing. He makes you put a second thing in writing, too, about sharing drafts. “I’d have done it on a handshake in January,” he says. The Chairman grumbles, and he signs.' },
         { when: { all: [{ not: sour }, { f: 'panel', is: 'stack' }] }, text: 'You do it on a handshake, at 5:15, by the elevators. “One of yours, one of mine,” says Roth. He’s still counting.' },
@@ -224,7 +224,7 @@ export const scenes2: Scene<Fact2>[] = [
     ],
     ask: 'What do you do with that sentence?',
     options: [
-      { id: 'chart', label: 'Put the chart on the big screen behind him. They’ve said something false to the Senate, and this page proves it.', set: { night: 'chart' }, result: ['Cole has it on a board by seven. It looks tremendous.', { when: { any: [fired, onLeave] }, text: 'Marsh sees it on television. “My client had one thing left,” she says to your voicemail. “Halcyon didn’t know I had that page. You had it printed four feet wide.”', else: 'Marsh sees it on television. “Five people had that page,” she says to your voicemail. “Yesterday Halcyon didn’t know that it had left the building.”' }] },
+      { id: 'chart', label: 'Put the chart on the big screen behind him. They’ve said something false to the Senate, and this page proves it.', set: { night: 'chart' }, result: ['Cole has it on a board by seven. It looks tremendous.', { when: { all: [{ f: 'letter', is: 'exact' }, { not: { f: 'before', is: 'marsh' } }] }, text: 'Marsh sees it on television. “Halcyon had a letter with a number in it,” she says to your voicemail. “Now it has a picture of the page. You had it printed four feet wide.”' }, { when: { all: [{ any: [fired, onLeave] }, { not: { all: [{ f: 'letter', is: 'exact' }, { not: { f: 'before', is: 'marsh' } }] } }] }, text: 'Marsh sees it on television. “My client had one thing left,” she says to your voicemail. “Halcyon didn’t know I had that page. You had it printed four feet wide.”' }, { when: { not: { any: [fired, onLeave, { all: [{ f: 'letter', is: 'exact' }, { not: { f: 'before', is: 'marsh' } }] }] } }, text: 'Marsh sees it on television. “Five people had that page,” she says to your voicemail. “Yesterday Halcyon didn’t know that it had left the building.”' }] },
       { id: 'ask', label: 'Write him a question for the witness: which versions, tested by whom, on what dates?', set: { night: 'ask' }, result: ['It’s the least exciting thing you’ve ever written. You put it on a card by itself, with the sentence from the testimony above it.', 'It doesn’t use the chart, or Ong, or R. It only uses what Halcyon said. If the sentence is true, it’s an easy question.'] },
       { id: 'skip', label: 'Leave it for tonight, and send a written question after the hearing. That way the answer comes back in writing.', set: { night: 'skip' }, result: ['You sleep, a little. You do send the question afterward. It’s number fourteen of forty.', 'But the sentence is read out in the morning, and nobody says anything about it. By noon two newspapers have repeated it as a fact.'] },
     ],
@@ -246,7 +246,7 @@ export const scenes2: Scene<Fact2>[] = [
       { when: { f: 'night', is: 'ask' }, text: 'He read out your card. Which versions, tested by whom, and when? There was a very long pause. “I’d want to answer that in writing,” she said. “By the 29th?” he asked. She said yes.' },
       { when: { f: 'night', is: 'chart' }, text: 'Behind him, four feet wide, are two bars with no label on the axis. “Seventy-one what, Mr. Chairman?” the witness asked.' },
       '“The October test was flawed,” she’s saying now. “We’d have been happy to run it again.” You think of an email you haven’t read, called “Rerun timing.”',
-      'He’s got four minutes. Staff can’t ask questions. You can pass him a note, and he’ll read about eight words.',
+      'He’s got four minutes. Staff don’t ask the questions here. You can pass him a note, and he’ll read about eight words.',
     ],
     ask: 'What does the note say?',
     options: [
@@ -266,7 +266,6 @@ export const scenes2: Scene<Fact2>[] = [
       'You read the sentence in front of it. “Agree the Oct 14 set is probably dirty, so I’m not worried about the 71.” So they really did think the test was bad. They weren’t hiding a dangerous score. They’d decided not to find out if they had one.',
       { when: { f: 'note', is: 'date' }, text: 'Now they’ve promised to find out, by the end of the summer.' },
       { when: { f: 'note', is: 'who' }, text: '“I’m not aware that there was a decision.” 11:21 a.m. It’s in the record, and this is the decision.' },
-      { when: { f: 'note', is: 'liar' }, text: '“Which sentence was false?” the witness had asked. Your note hadn’t said.' },
       { when: { f: 'night', is: 'skip' }, text: '“Every version that raised a concern.” Two newspapers printed that. You’d let it go by.' },
       { when: { f: 'night', is: 'ask' }, text: 'Halcyon’s written answer came as well, two days early. Version 3, the one that scored 71, was never shown to any outsider. The testimony has been “clarified.”' },
       { when: { f: 'bell', is: 'friendly' }, text: 'You think of Priscilla Ong, saying into a microphone that nobody had told her there was an October test.' },
@@ -298,7 +297,9 @@ export const endings2: Ending<Fact2>[] = [
     text: [
       'It was one page, and you’d been trusted with it.',
       { when: { any: [fired, onLeave] }, text: 'Halcyon files a claim against R. on the first Monday in May, for taking company property. Exhibit A is a photograph of the Chairman, with a chart behind him.', else: 'It takes Halcyon a day and a half to get from five names to one. R. is escorted out on the first Monday in May.' },
-      { when: { f: 'circle', is: 'full' }, text: 'The hearing was on every channel. The Chairman gets stopped in airports. He asks you to thank R. for the chart, and you tell him you can’t. He thinks you’re being careful.', else: 'The hearing was on every channel. The Chairman gets stopped in airports. He asks you to thank whoever it was who gave you the chart, and you tell him you can’t. He thinks you mean it’s a secret.' },
+      { when: { f: 'wrong', is: 'after' }, text: 'The hearing was on every channel. So was the number thirty-one. The Chairman still gets stopped in airports. He’s stopped asking you for lines.' },
+      { when: { all: [{ f: 'circle', is: 'full' }, { not: { f: 'wrong', is: 'after' } }] }, text: 'The hearing was on every channel. The Chairman gets stopped in airports. He asks you to thank R. for the chart, and you tell him you can’t. He thinks you’re being careful.' },
+      { when: { not: { any: [{ f: 'circle', is: 'full' }, { f: 'wrong', is: 'after' }] } }, text: 'The hearing was on every channel. The Chairman gets stopped in airports. He asks you to thank whoever it was who gave you the chart, and you tell him you can’t. He thinks you mean it’s a secret.' },
     ],
   },
   {
@@ -316,7 +317,7 @@ export const endings2: Ending<Fact2>[] = [
     text: [
       'It’s a staff memo, nineteen pages long, with two names on the cover. The email is Exhibit 12, quoted in full, with both sentences.',
       '“Halcyon did not conceal a dangerous result,” it says. That’s Roth’s sentence, and you fought about it for a day. “It chose not to learn whether it had one, and it did not tell the public it had made that choice.” That one’s yours. Roth changed “refused” to “chose,” and he was right.',
-      'The bill leans on the government’s testing center. Nobody there has called you back since you signed Haverford’s letter.',
+      'The bill leans on the government’s testing center. Since you signed Haverford’s letter, it answers you through its lawyers.',
       'The Chairman introduces the Evaluation Integrity Act on the first Thursday in May. Haverford isn’t on it. But he shows up, and he stands at the back. “I’m only here for the ferry bill,” he tells you.',
     ],
   },
@@ -336,8 +337,8 @@ export const endings2: Ending<Fact2>[] = [
       { when: { f: 'mail', is: 'release' }, text: 'Every story about it has two emails in it now, the one you put out and the one that Halcyon did. They’re the same email. People have picked the one they like.' },
       { when: { f: 'mail', is: 'keep' }, text: 'There’s a page in your safe that would explain why the bill matters. You haven’t found the right day to bring it up. Each day that you don’t, it gets a bit harder to say when you got it.' },
       { when: { f: 'mail', is: 'both' }, text: 'Roth’s read page 61,204, and so has his boss. They agree with you about what it means. They’ve said so, privately. They’d find it easier to say in public if the subpoena had been theirs, too.' },
-      { when: { f: 'power', is: 'trade' }, text: 'The bill leans on the government’s testing center. Nobody there has called you back since you signed Haverford’s letter.' },
-      { when: { all: [{ f: 'power', is: 'vote' }, { f: 'dCount', is: true }] }, text: 'You don’t owe anyone for the email. You said you’d call a vote, and you won it. The testing center still returns your calls.' },
+      { when: { f: 'power', is: 'trade' }, text: 'The bill leans on the government’s testing center. Since you signed Haverford’s letter, it answers you through its lawyers.' },
+      { when: { all: [{ f: 'power', is: 'vote' }, { f: 'dCount', is: true }] }, text: 'You don’t owe anyone for the email. You said you’d call a vote, and you won it. The testing center still picks up when you call.' },
       'It’s a good bill. You’ve got the votes to get it out of the room, probably. Past the door, you’d need some of the other side’s.',
     ],
   },

@@ -128,6 +128,14 @@ export const guide: Guide<Fact> = {
       on('press', 'deny', 'You told Frost her tip was bad. She didn’t run it.'),
     ],
   },
+  now: {
+    letterhead: 'He wants an investigation out today, on letterhead that says CHAIRMAN.',
+    hallway: 'A reporter is asking the Senator what’s first. He needs a line.',
+    email: 'R., who works at Halcyon, has just offered you forty files.',
+    call: 'R. says October’s test came out much worse, and nobody was told.',
+    rules: 'The old rule: no vote unless a member of the minority is there.',
+    press: 'Frost has heard about the October test. She wants you to confirm it.',
+  },
   lessons: {
     letterhead: 'Old chairs stay until the Senate passes its organizing resolution, so sign letters as what you are today.',
     hallway: 'Before your boss says “investigation” or “hearing” to a reporter, ask who actually has the power to start one.',

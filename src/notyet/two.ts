@@ -85,7 +85,7 @@ export const scenes2: Scene<Fact2>[] = [
     ],
     ask: 'What happens if they don’t report?',
     options: [
-      { id: 'finance', label: 'They lose Medicare money. Nearly every hospital depends on it, so nobody could treat the rule as optional.', set: { home: 'finance' }, result: ['It’s a serious penalty. It’s so serious that you wonder about a forty-bed hospital losing its Medicare money over a late form.', 'It also sends the bill to Finance, which has taxes, trade and all of Medicare to think about, and has never heard of you.'] },
+      { id: 'finance', label: 'They lose Medicare money. Nearly every hospital depends on it, so nobody could treat the rule as optional.', set: { home: 'finance' }, result: ['It’s a serious penalty. It’s so serious that you wonder about a forty-bed hospital losing its Medicare money over a late form.', { when: { f: 'cover', is: 'labs' }, text: '“And your draft only covers the big labs,” says Dunn. “Halden doesn’t take Medicare.” She waits.' }, 'It also sends the bill to Finance, which has taxes, trade and all of Medicare to think about, and has never heard of you.'] },
       { id: 'health', label: 'A public health duty, reported to the health department in Washington, with a fine.', set: { home: 'health' }, result: ['“It’s not very frightening,” Dunn says. It isn’t. A big hospital could pay it out of the coffee budget.', 'But the Health Committee knows what a nurse is. It has people who’ve run hospitals. If there’s a room in the Senate where this makes sense to someone, it’s that one.'] },
       { id: 'commerce', label: 'The Federal Trade Commission goes after them. It has investigators, and it already deals with software companies.', set: { home: 'commerce' }, result: ['Corvane would be scared of it. Tamarack’s lawyers would send a two-line letter explaining that they’re a nonprofit.', 'And it’ll go to Commerce, where Senator Tate already has an AI bill and doesn’t need another.'] },
       { id: 'judiciary', label: 'Patients and families can sue, so it doesn’t depend on some agency.', set: { home: 'judiciary' }, result: ['You think about Joanne Amsel, and whether she’d want that. You haven’t asked.', 'It also ends most conversations with the other party, and it sends you to Judiciary.'] },
@@ -144,9 +144,9 @@ export const scenes2: Scene<Fact2>[] = [
       { when: { f: 'family', is: 'missed' }, text: 'Joanne Amsel learned about the software from the television. If every report’s secret, the next family won’t even get that.' },
       '“If it’s confidential, I can bring you forty hospitals,” says Addis. “If it’s public, I’ll have to bring them to the other side. And leaving the name off won’t fix it. In a small hospital, there’s one nurse on that desk at night. Everybody knows who it was.”',
     ],
-    ask: 'What do you offer?',
+    ask: 'What do you tell him you’ll recommend?',
     options: [
-      { id: 'secret', label: 'Keep the reports confidential. Nurses have to feel safe to report, and forty hospitals could carry this bill.', set: { conf: 'secret' }, result: ['He shakes your hand with both of his. He’ll have a letter of support for you by Friday.', 'You’re on the subway before it lands. Everything you’d need to know about the next Harlan will be in a drawer in Washington. It’ll be against the law to open it.'] },
+      { id: 'secret', label: 'Keep the reports confidential. Nurses have to feel safe to report, and forty hospitals could carry this bill.', set: { conf: 'secret' }, result: ['He shakes your hand with both of his. He’ll have a letter of support for you by Friday.', 'You’re on the subway before it lands. What happened at the next Harlan will be in a drawer in Washington. The people there can read it. They can’t show it to the family.'] },
       { id: 'split', label: 'Publish which product failed, how, and how many times. Only the nurse’s name and the report itself stay private.', set: { conf: 'split' }, result: ['He doesn’t like “which product.” He does like “the nurse’s name.” You go around it three times.', '“I won’t support it,” he says finally. “But I won’t fight it.” You’ve been here long enough to know that’s a good day. But he’s told you that some reports won’t get written, and you didn’t have an answer.'] },
       { id: 'public', label: 'Make them public. The next family shouldn’t have to learn it secondhand, and other hospitals need the warning.', set: { conf: 'public' }, result: ['“I understand,” says Addis, and he does, and he’s sorry. By the end of the week there’s a letter opposing the bill, and forty hospitals have signed it.'] },
     ],
@@ -173,7 +173,9 @@ export const scenes2: Scene<Fact2>[] = [
     id: 'soft', day: 'Thursday, March 4', time: '5:30 p.m.', place: 'Your desk', title: 'Very interested',
     docs: ['jonah'],
     body: [
-      { when: { f: 'cCarraway', is: true }, text: 'Jonah’s text arrives with two exclamation points and a hospital emoji.', else: 'You never went looking for Senator Carraway. He’s in the majority, he’s on the Health Committee, and hospitals are all he talks about. His aide, Jonah, had to find you, and now he’s sent a text.' },
+      { when: { all: [{ f: 'cCarraway', is: true }, { f: 'home', is: 'elsewhere' }, { f: 'late', is: false }] }, text: 'Yesterday Jonah stopped taking notes. Today his text arrives with two exclamation points and a hospital emoji. He showed his boss anyway.' },
+      { when: { all: [{ f: 'cCarraway', is: true }, { not: { all: [{ f: 'home', is: 'elsewhere' }, { f: 'late', is: false }] } }] }, text: 'Jonah’s text arrives with two exclamation points and a hospital emoji.' },
+      { when: { f: 'cCarraway', is: false }, text: 'You never went looking for Senator Carraway. He’s in the majority, he’s on the Health Committee, and hospitals are all he talks about. His aide, Jonah, had to find you, and now he’s sent a text.' },
       'Rosa’s been waiting for this. “Carraway’s in? That’s huge. That’s the headline. ‘Calloway, Carraway team up after Harlan.’ It practically rhymes. I’ve got the Ledger holding a spot for tomorrow.”',
       'You read the text again. His boss is very interested, and hasn’t focused on the paper yet.',
       'Most of Harlan doesn’t know there’s a bill at all. Luis gets asked at church what the Senator’s doing about it. The Ledger’s the paper they read there.',
@@ -182,7 +184,7 @@ export const scenes2: Scene<Fact2>[] = [
     options: [
       { id: 'list', label: 'Go ahead. His own aide put it in writing.', set: { soft: 'list' }, result: ['It’s a lovely story. It has a photo of each of them.', 'Senator Carraway reads it at breakfast, and learns what he’s in favor of. Jonah calls you from a stairwell. He isn’t angry. He’s 26, and he sounds like he’s working out if he still has a job. “I said INTERESTED,” he says.'] },
       { id: 'ask', label: 'Let the spot go. I want a yes from Carraway himself, and that could take a while.', set: { soft: 'ask' }, result: ['Rosa puts her forehead on the partition. “We could’ve run it with just hers,” she says. “You didn’t need his yes for that.” The Ledger gives the spot to a pig.', 'You write to Jonah: “What would he need, to be a yes?” He goes quiet for five days. When he comes back, he’s got a page of terms, which means that someone senior has read the bill.'] },
-      { id: 'alone', label: 'Run it with just the Senator’s name. He can join once he’s read it.', set: { soft: 'alone' }, result: ['The Ledger runs it on page three. “Calloway to offer hospital AI bill.” It’s accurate. By Sunday, four people have stopped Luis in the church parking lot to talk about it.', 'Jonah reads it. “He kind of wanted to be there at the start,” he says. Senators whose names are on a bill from the first day are called original cosponsors, and some care about it a great deal. It hasn’t been filed, so he still can be. You ask what he’d need, and it takes Jonah a week to find out.'] },
+      { id: 'alone', label: 'Run it with just the Senator’s name. He can join once he’s read it.', set: { soft: 'alone' }, result: ['The Senator reads it over and changes one word. The Ledger runs it on page three. “Calloway to offer hospital AI bill.” It’s accurate. By Sunday, four people have stopped Luis in the church parking lot to talk about it.', 'Jonah reads it. “He kind of wanted to be there at the start,” he says. Senators whose names are on a bill from the first day are called original cosponsors, and some care about it a great deal. It hasn’t been filed, so he still can be. You ask what he’d need, and it takes Jonah a week to find out.'] },
     ],
   },
   {
@@ -199,7 +201,7 @@ export const scenes2: Scene<Fact2>[] = [
     options: [
       { id: 'take', label: 'Take it to the Senator and recommend yes. It’s only a study, but that bill is moving.', set: { tate: 'take' }, result: ['It’s done in a day. Rosa has her headline. The Senator reads section 22 twice.', { when: { f: 'advice', is: 'cosponsor' }, text: '“I signed in January for this?” she says. “It’s a study. I’ve asked for studies before. Do you know where they go?”', else: '“It’s a study,” she says. Yes. “I’ve asked for studies before. Do you know where they go?” She thinks about it, and signs on. “It’s a foot in the door,” she says. “Thanks for asking me.”' }, 'On Thursday the bill clears its committee, with Harlan in it. When you bring up the hospital bill on Friday, two different offices say to you, kindly, “Didn’t you get that already?”'] },
       { id: 'words', label: 'Turn down the study yourself, and ask them to add “or deployer” to their definitions instead.', set: { tate: 'words' }, result: ['She looks at the two words for a while. She’s good. She sees it. “That would cover, like, everyone,” she says. It would cover whoever puts the thing to work. That’s the idea.', 'She takes it back to her boss. The answer’s no, but it’s a no with a phone call, from a person with a title. They now know there’s a hole in their bill, and that you know where.', 'That night Senator Tate thanks your boss, in an elevator, for considering section 22. “Considering what?” the Senator asks you. You explain. “That was mine to turn down,” she says.'] },
-      { id: 'pass', label: 'Thank her, and pass, right here in the hall. A study would let people feel that this is finished.', set: { tate: 'pass' }, result: ['“Okay,” she says, puzzled. People don’t usually turn down a section.', { when: sidelined, text: 'You tell Priya. Priya asks if the Senator knows you turned it down. You realize she doesn’t, and that this is a familiar feeling, and you go upstairs.', else: 'You tell the Senator the same afternoon, before she can hear it from anyone. “You turned down a free section?” You explain. “Good,” she says. “But ask me first.” It was hers to turn down.' }] },
+      { id: 'pass', label: 'Take it to the Senator and recommend no. A study would let people feel that this is finished.', set: { tate: 'pass' }, result: ['“Okay,” she says, puzzled. People don’t usually turn down a section.', '“You want me to turn down a free section?” the Senator asks. You explain. “Fine,” she says. On Thursday the bill clears its committee without Harlan in it. If yours stalls, there’s nothing else.'] },
     ],
   },
   {
@@ -235,7 +237,7 @@ export const scenes2: Scene<Fact2>[] = [
       { id: 'money', label: 'The money. He gets the lead and the name, and people in Harlan may never hear whose idea it was.', set: { keep: 'money' }, result: ['She doesn’t say anything for a bit. She looks at the Rotary program, which she’s kept. “So it’s his bill,” she says, “with my idea in it, and my number.”', '“Yes,” you say. She laughs, not very much. “Well. Call the boy.”', { when: { f: 'cMoney', is: true }, text: 'Carraway swallows the number, because there’s already a request in for it, and he can say that he didn’t add a cent.', else: 'Carraway lets the number stay in the bill. He knows it’s only permission to spend, and that nobody’s asked for it. You know it, too, now.' }] },
       { id: 'lead', label: 'The lead. It’s her constituent, and nobody will care about it more than she does. He gets the name, and there’s no money.', set: { keep: 'lead' }, result: ['“Good,” she says quickly. You’ve told her what she wanted to hear, and you both know it.', 'Carraway’s gracious. He signs on second. Jonah’s honest with you about it, by the vending machine. “He’ll vote for it,” he says. “He’s just not going to bug the chair about it. It isn’t his.”'] },
       { id: 'name', label: 'The name. “Harlan” is what people will remember when it comes to a vote. He gets the lead, and there’s no money.', set: { keep: 'name' }, result: ['The Harlan Act. She says it out loud. Carraway’s fine with it. He’s never been to Harlan, but it sounds like a place where something happened.', { when: { f: 'cAgency', is: true }, text: 'It has a name people will remember. It has the same four people to open the reports.', else: 'It has a name people will remember. It doesn’t have anybody to open the reports.' }] },
-      { id: 'walk', label: 'All three. Thank him, and file it on her own terms. If we give this much away now, everyone will expect it.', set: { keep: 'walk' }, result: ['She files it the next Monday, by herself. It’s everything she wanted, in the words she wanted.', { when: { f: 'cFarm', is: true }, text: 'She gives a good speech about it, calf included, to a room with six people in it.', else: 'She gives a good speech about it to a room with six people in it.' }, 'Nobody votes against it. Nobody does anything to it at all.'] },
+      { id: 'walk', label: 'All three. Thank him, and file it on her own terms. If we give this much away now, everyone will expect it.', set: { keep: 'walk' }, result: ['She’ll file it on Monday, by herself. It’s everything she wanted, in the words she wanted.'] },
     ],
   },
   {
@@ -261,7 +263,9 @@ export const scenes2: Scene<Fact2>[] = [
     id: 'review', day: 'Thursday, April 29', time: '2:20 p.m.', place: 'Your desk', title: 'Possibly contributed',
     docs: ['review', 'logs'],
     body: [
-      'It’s nineteen pages, and you read all of it before you let yourself read the sentence.',
+      { when: { all: [{ f: 'keep', is: 'walk' }, { f: 'cFarm', is: true }] }, text: 'She filed the bill by herself, with a good speech, calf included, to a room with six people in it. Nobody’s done anything to it at all.' },
+      { when: { all: [{ f: 'keep', is: 'walk' }, { f: 'cFarm', is: false }] }, text: 'She filed the bill by herself, with a good speech, to a room with six people in it. Nobody’s done anything to it at all.' },
+      'The state’s report came today. It’s nineteen pages, and you read all of it before you let yourself read the sentence.',
       '“The delay possibly contributed to the death.”',
       'That’s as close as anyone will ever get.',
       { when: kept, text: 'There’s a line in the back thanking the companies for keeping complete records, “at the request of the state’s senator.” It’s on page seventeen. Nobody will ever quote it.', else: 'There’s a line on page seventeen. “Our review was limited by the loss of system records after January 31.” Nobody had asked the vendor to keep them.' },
@@ -287,6 +291,7 @@ export const endings2: Ending<Fact2>[] = [
       'It has a number now. It has one sponsor. You can look it up, and see when it was introduced, and see that nothing’s happened since.',
       'Senator Carraway files his own in May. It’s called the Rural Care Technology Act. It’s about a third as good as yours, and it’s getting a hearing.',
       '“Is that ours?” the Senator asks. Bits of it, you say. She thinks it over. “Are they the good bits?”',
+      { when: { f: 'ruth', is: 'use' }, text: 'Luis took the photograph back to the post office himself. Joanne hasn’t called you.' },
     ],
   },
   {
@@ -295,6 +300,7 @@ export const endings2: Ending<Fact2>[] = [
       'It’s introduced on a Monday. By the evening it’s been sent to its committee, by someone in a quiet office who read it carefully and followed the rules.',
       { when: { f: 'late', is: true }, text: 'Half of it has, anyway. The other half’s gone somewhere else. Senator Carraway’s name is on both. He can help with the half that went to Health, but it doesn’t say what happens to anyone who ignores it. The half that does is in a committee where nobody wants it.', else: 'Senator Carraway’s name is on it, and there’s nothing he can do. He isn’t in that room. The bill’s as good as it was, and nobody on the committee that has it wants it.' },
       { when: { f: 'late', is: true }, text: 'You’ve got two bills, two numbers, and a spreadsheet. Priya still asks which one the Senator’s for.', else: 'You call the committee’s staff. They’re nice about it. They’ve got four hundred bills. They ask you to spell “Larkspur.”' },
+      { when: { f: 'ruth', is: 'use' }, text: 'Luis took the photograph back to the post office himself. Joanne hasn’t called you.' },
     ],
   },
   {
@@ -302,7 +308,8 @@ export const endings2: Ending<Fact2>[] = [
     text: [
       'It’s hers. Her name’s first. The Ledger prints it that way, and somebody’s framed it in the Harlan diner.',
       'It’s in the right committee, with a cosponsor from the majority. That’s further than most ever get. And it sits there. There are ninety bills ahead of it, and nobody in that room wakes up in the morning thinking about yours.',
-      '“What’s it waiting for?” she asks in May. You tell her. Somebody who thinks of it as theirs. She’s quiet for a minute. “I could still give him that,” she says. She could. It’ll cost more now.',
+      '“What’s it waiting for?” the Senator asks in May. You tell her. Somebody who thinks of it as theirs. She’s quiet for a minute. “I could still give Carraway the lead,” she says. She could. It’ll cost more now.',
+      { when: { f: 'ruth', is: 'use' }, text: 'Luis took the photograph back to the post office himself. Joanne hasn’t called you.' },
     ],
   },
   {
@@ -310,10 +317,12 @@ export const endings2: Ending<Fact2>[] = [
     text: [
       { when: { f: 'keep', is: 'name' }, text: 'It’s Senator Carraway’s bill. It’s called the Harlan Act. Your senator is second.', else: 'It’s Senator Carraway’s bill. It’s called the Rural Care Technology Act. Your senator is second. There’s twelve million dollars in it.' },
       'On the last Friday in April, the Health Committee posts a notice for a hearing in June. Carraway called the chair himself. Twice. Jonah sends you a screenshot and, for once, no punctuation at all.',
+      { when: { f: 'ruth', is: 'use' }, text: 'Luis took the photograph back to the post office himself. Joanne hasn’t called you.' },
       { when: { f: 'nurse', is: 'owner' }, text: 'You read the draft again that night. Section 4 says that warnings have to go to a person with a name, and that staff have to be told when a safety step’s turned off. It came from a fire hall in Harlan, on the back of a sign-up sheet. Nobody who votes on it will know that.', else: 'You read the draft again that night. It’s a good reporting bill.' },
       { when: { f: 'nurse', is: 'ban' }, text: 'It says nobody may ever turn off the approval step. You think about Teresa Boyle, pressing Approve three hundred times a night without reading them.' },
       { when: { f: 'nurse', is: 'story' }, text: 'There’s nothing in it about a button that was still on the screen after someone had switched it off. You think about Teresa Boyle, pressing Deny.' },
-      { when: { f: 'conf', is: 'secret' }, text: 'It isn’t clean. Forty hospitals are for it, because the reports will go in a drawer in Washington and it’ll be against the law to open it. You haven’t told Joanne Amsel.' },
+      { when: { f: 'conf', is: 'secret' }, text: 'It isn’t clean. Forty hospitals are for it, because the reports will go in a drawer in Washington, and the families can’t see them. You haven’t told Joanne Amsel.' },
+      { when: { f: 'conf', is: 'public' }, text: 'The next family will be able to read the whole report, if this passes. Forty hospitals are working to see that it doesn’t.' },
       { when: { f: 'conf', is: 'split' }, text: 'The next family will be able to look up which product it was. Not one hospital has said it’s for the bill.' },
       { when: { all: [{ f: 'tate', is: 'take' }, { not: { f: 'conf', is: 'secret' } }] }, text: 'It isn’t clean. People still ask you about Tate’s study, kindly: “Didn’t you get that already?” But Tate’s bill is out of its committee with Harlan in it. If yours stalls, that one might not.' },
       { when: { all: [{ f: 'soft', is: 'alone' }, { not: { any: [{ f: 'tate', is: 'take' }, { f: 'conf', is: 'secret' }] } }] }, text: 'The Senator stops you in the hall. “In thirty years nobody’ll know that was me,” she says. Harlan will, you say. It was on page three. “Page three,” she says, and she looks pleased.' },

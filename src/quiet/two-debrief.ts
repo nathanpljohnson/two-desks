@@ -145,7 +145,7 @@ export const debrief2: Debriefing<Fact2> = {
   },
   control: {
     others: ['Halcyon sent the pages in that order, and left out twenty.', 'K. Dole wrote the email in October.', 'R. checked their own claim, and told you it was wrong.', 'Halcyon sent its testimony thirteen hours late.'],
-    nobody: ['Whether the October score would have been bad on a fair test. Nobody knows yet, including Halcyon.', 'That Senator Haverford was on a plane that Friday.'],
+    nobody: ['Whether the October score would have been bad on a fair test. Nobody knows yet, including Halcyon.', 'That Senator Haverford was on a plane that Friday.', 'How many seats each side has on the committee. The numbers in this story are invented.'],
   },
   threads: [
     { when: { f: 'note', is: 'date' }, text: 'Halcyon has to run the test again by the end of the summer. It might not say what you hope.' },

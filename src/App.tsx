@@ -413,6 +413,7 @@ function SceneView({ pack, scene, guide, state, opened, seen, top, onOpen, onCom
           )}
         </div>
       )}
+      {guide.now[scene.id] && <p className="now">{guide.now[scene.id]}</p>}
       <fieldset>
         <legend>{scene.ask}</legend>
         {need > 1 && <p className="count" aria-live="polite">{picks.length} of {need} chosen</p>}

@@ -111,11 +111,11 @@ export const fixes: Record<string, Record<string, string>> = {
   },
   'quiet-score': {
     '“Chairman! What’s first?”': 'Nadia Frost',
+    'Frost waits for the rest.': '',
     'They find a lawyer that night anyway.': 'Helen Marsh',
     'The next morning, an attorney': 'Helen Marsh',
     'The Senator isn’t thrilled.': '',
     '“It happens to honest people.': 'Dr. Anil Sato',
-    '“R. may be wrong about the test”': tom,
     '“Were you going to mention it?”': 'Isaac Roth',
     '“The testing center,” you say.': '',
   },

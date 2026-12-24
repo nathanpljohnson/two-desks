@@ -53,7 +53,7 @@ export const story: Story<Fact> = {
           id: 'draft', label: 'Start writing what the Senator will say at five. It’s the thing with a deadline and her face on it.', set: { family: 'missed' },
           result: [
             'You write eleven versions. The ninth is good. You check the statute on hospital reporting, which takes an hour and turns out not to matter today.',
-            'You answer Luis at 4:20, with an apology. Joanne Amsel isn’t picking up. Luis hears later that she was at her brother’s, with the television on.',
+            'It’ll be 4:20 before you answer Luis, with an apology. By then Joanne Amsel isn’t picking up. Luis hears later that she was at her brother’s, with the television on.',
           ],
         },
         {
@@ -261,7 +261,7 @@ export const story: Story<Fact> = {
       body: [
         { when: { f: 'bBroadband', is: true }, text: 'The Senator signed the broadband letter this morning, with the right county in it, both times. For about three hours, it was a good day.', else: 'The broadband letter was this morning. Priya wrote the memo herself, at eleven last night. She hasn’t mentioned it, which is how you know.' },
         { when: { f: 'bLuis', is: true }, text: 'Your phone buzzes. Luis, keeping his word: a photo, and underneath it, what he hasn’t confirmed.', else: 'Your phone buzzes. It’s a photo from Luis. You haven’t spoken since Monday. “Tried you yesterday,” it says. “You need this.”' },
-        'The approval step was off. Eleven days before Ruth Amsel died, somebody at the hospital turned it off, on paper.',
+        'It’s a hospital memo. It says that the approval step was off. It’s dated eleven days before Ruth Amsel died.',
         'The Senator finishes a floor speech on the farm loan office at 2:24, and at 2:30 she walks straight into a line of cameras. Marcus is beside you. “She’ll walk from the cloakroom to the microphones. That’s six minutes if she’s slow.” Priya’s phone goes to voicemail.',
         'Nothing in the photo is confirmed.',
       ],
@@ -334,7 +334,7 @@ export const story: Story<Fact> = {
       },
       options: [
         { id: 'bill', label: 'Introduce a hospital AI safety bill Monday, while the whole state is watching.', set: { advice: 'bill' }, result: ['“What does it say?” she asks. You tell her it could require a human to approve every change. “They had that. They turned it off.”', 'She lets you start. It goes in the queue as four sentences. It comes back on Tuesday as nine questions, and you can answer two. But there’s a file now, with her name on it.'] },
-        { id: 'letter', label: 'Send letters today asking the hospital, Corvane, and Halden to keep their records and logs.', set: { advice: 'letter' }, result: ['She reads the draft twice and changes “demand” to “ask.” “I can’t demand,” she says. “I’m one senator, and I’m not a chair. They’ll know that. You should too.”', 'She signs three. It makes a small story on page six. There are three sets of lawyers now who can’t say nobody asked. There’s still no bill, and nobody’s writing one.'] },
+        { id: 'letter', label: 'Send letters today asking the hospital, Corvane, and Halden to keep their records and logs.', set: { advice: 'letter' }, result: ['She reads the draft twice and changes “demand” to “ask.” “I can’t demand,” she says. “I’m one senator, and I’m not a chair. They’ll know that. You should too.”', 'She signs three. It makes a small story on page six. There are three sets of lawyers now who can’t say nobody asked. There’s still no bill. She doesn’t want one drafted until they answer.'] },
         { id: 'notyet', label: 'Not yet. Name what would change that: the logs, or the state’s first findings. Look again February 1.', set: { advice: 'notyet' }, result: ['She writes FEB 1 on last year’s calendar, crosses it out, and finds this year’s. “I can say ‘not yet’ if I can say what I’m waiting for,” she says. “People will put up with a date.”', 'A senator from the next state introduces a bill on Monday. It has a good name. Rosa sends you the link.'] },
         { id: 'cosponsor', label: 'Put her name on the big AI bill now, while leadership needs her, and ask them to add hospitals later.', set: { advice: 'cosponsor' }, result: ['“Later,” she says, tasting it. Leadership is delighted. They say adding hospitals is “absolutely part of the conversation.”', 'You ask which section. They say they’ll circle back. Her name goes out in a release at nine that night, above a quotation about Harlan that she hasn’t seen.'] },
       ],
@@ -349,7 +349,7 @@ export const story: Story<Fact> = {
         { when: { f: 'ostrander', is: 'took' }, text: 'You think about Neil Ostrander’s cup, turning a quarter turn. He’d told you to ask what the hospital switched off. He’d left out one thing.' },
         { when: { f: 'ostrander', is: 'refused' }, text: 'Neil Ostrander told you to ask what the hospital had switched off, and you told him you couldn’t take tips. He’d left out one thing.' },
         { when: { f: 'sure', is: 'hospital' }, text: 'On January 7, the Senator told the whole state it was the hospital, because you’d told her so, forty steps from the microphones: “This is on them.”' },
-        { when: { f: 'line', is: 'named' }, text: 'Halden’s lawyer has written, about what the Senator said on Channel 9 on January 4. The letter is attached to your own email with the line in it.' },
+        { when: { f: 'line', is: 'named' }, text: 'Halden’s lawyer has written, about what the Senator said on Channel 9 on January 4. Rosa has clipped it to the line you gave her.' },
         { when: { f: 'advice', is: 'letter' }, text: 'Under the ticket, the reporter has added a note: Corvane kept its support records “in response to a congressional request.” That was page six.' },
         { when: { f: 'wen', is: 'used' }, text: 'There’s a second question at the bottom of the reporter’s email. Is it correct that the Senator’s analysis was written by a fellow who’s paid by a foundation lobbying on AI?' },
         { when: { f: 'halden', is: 'cleared' }, text: 'On January 5 you wrote that Halden was “not at fault.” Its statement never mentioned Corvane, and you’d turned that silence into an answer.' },

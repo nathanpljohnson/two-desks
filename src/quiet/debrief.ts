@@ -112,7 +112,7 @@ const moments: Debriefing<Fact>['moments'] = [
       { when: { f: 'press', is: 'steer' }, text: 'You confirmed Frost’s story, and Halcyon started looking for who’d talked.' },
       { when: { all: [{ f: 'chart', is: 'hid' }, { any: [{ f: 'final', is: 'hold' }, { f: 'final', is: 'drop' }] }] }, text: 'On January 7 you told the Senator that Halcyon “hid” a dangerous result. He said it on television, and now he has to defend it.' },
       { when: { f: 'final', is: 'own' }, text: 'You said “I.” It didn’t fix anything for R., and it did change what the office does next time.' },
-      { when: { f: 'final', is: 'public' }, text: 'You confirmed what Halcyon had only suspected, without asking the person it was about.' },
+      { when: { f: 'final', is: 'public' }, text: 'You made it public without asking the person it was about.' },
       { when: { f: 'final', is: 'quiet' }, text: 'The Senator still doesn’t know what happened to the person who wrote to you.' },
       { when: { f: 'final', is: 'hold' }, text: 'You took the briefing and asked for the paper too. R. may be wrong about the test, and the question still stands.' },
       { when: { f: 'final', is: 'drop' }, text: 'You let the explanation close the question. Nobody has run the test again.' },

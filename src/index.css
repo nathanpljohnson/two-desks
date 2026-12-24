@@ -84,6 +84,7 @@ aside h2 { margin-bottom: 12px; }
 .papers h2 { width: 100%; }
 
 fieldset { border: 0; min-width: 0; display: grid; gap: 4px; counter-reset: opt; }
+.now { margin: 0 0 12px; }
 legend { font-size: .875rem; line-height: 1.7; padding: 0 0 12px; }
 .opt { counter-increment: opt; position: relative; display: grid; grid-template-columns: 1.3em minmax(0, 1fr); min-height: 44px; padding: 8px 12px; cursor: pointer; border: 3px solid transparent; }
 .opt::before { content: counter(opt) '.'; }
