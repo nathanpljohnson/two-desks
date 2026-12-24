@@ -262,7 +262,7 @@ export const story: Story<Fact> = {
         { when: { f: 'bBroadband', is: true }, text: 'The Senator signed the broadband letter this morning, with the right county in it, both times. For about three hours, it was a good day.', else: 'The broadband letter was this morning. Priya wrote the memo herself, at eleven last night. She hasn’t mentioned it, which is how you know.' },
         { when: { f: 'bLuis', is: true }, text: 'Your phone buzzes. Luis, keeping his word: a photo, and underneath it, what he hasn’t confirmed.', else: 'Your phone buzzes. It’s a photo from Luis. You haven’t spoken since Monday. “Tried you yesterday,” it says. “You need this.”' },
         'It’s a hospital memo. It says that the approval step was off. It’s dated eleven days before Ruth Amsel died.',
-        'The Senator finishes a floor speech on the farm loan office at 2:24, and at 2:30 she walks straight into a line of cameras. Marcus is beside you. “She’ll walk from the cloakroom to the microphones. That’s six minutes if she’s slow.” Priya’s phone goes to voicemail.',
+        'The Senator finishes a floor speech on the farm loan office at 2:24, and at 2:30 she walks straight into a line of cameras. Marcus is beside you. “She’ll walk from the cloakroom to the microphones,” Marcus says. “That’s six minutes if she’s slow.” Priya’s phone goes to voicemail.',
         'Nothing in the photo is confirmed.',
       ],
       ask: 'What do you do with it?',
@@ -374,11 +374,11 @@ export const story: Story<Fact> = {
   endings: [
     {
       id: 'stopped', title: 'She stops asking', when: { any: [{ f: 'after', is: 'never' }, { all: [{ f: 'after', is: 'later' }, { not: { f: 'ticket', is: 'tell' } }] }] },
-      text: ['Nothing happens to you. That’s the first sign.', 'In February there’s a meeting about the hospital, and you see it on Marcus’s calendar afterward. Priya’s still kind. The Senator still says good morning. She’s asked Luis to call her directly from now on.', 'You kept your job. You’re very well informed, and nobody’s asking.'],
+      text: [{ when: { all: [{ f: 'after', is: 'never' }, { f: 'ticket', is: 'tell' }] }, text: 'You took her the ticket the minute you had it, and she thanked you. She also remembered the seventh.' }, 'Nothing happens to you. That’s the first sign.', 'In February there’s a meeting about the hospital, and you see it on Marcus’s calendar afterward. Priya’s still kind. The Senator still says good morning. She’s asked Luis to call her directly from now on.', 'You kept your job. You’re very well informed, and nobody’s asking.'],
     },
     {
       id: 'mended', title: 'Mended, with the seam showing', when: { any: [{ f: 'after', is: 'now' }, { f: 'after', is: 'later' }, { all: [blamed, { f: 'ticket', is: 'tell' }] }] },
-      text: ['You got something wrong where people could see it, and you were the one who told her.', { when: { f: 'after', is: 'now' }, text: 'She brings it up once, in February, in front of the whole staff. “When you’ve got something I won’t like,” she says, “do it the way it was done on the seventh.” She doesn’t say who. Everyone knows who.', else: 'She brings it up once, in February, in front of the whole staff. “When you’ve got something I won’t like,” she says, “do it the way it was done on the twenty-eighth.” She doesn’t say who. Everyone knows who.' }, 'It’ll be a while before she stops asking “how sure?” twice.'],
+      text: [{ when: { f: 'after', is: 'later' }, text: 'You let her get something wrong where people could see it, and she heard it from Priya. The next time, you went up and told her yourself.', else: 'You got something wrong where people could see it, and you were the one who told her.' }, { when: { f: 'after', is: 'now' }, text: 'She brings it up once, in February, in front of the whole staff. “When you’ve got something I won’t like,” she says, “do it the way it was done on the seventh.” She doesn’t say who. Everyone knows who.', else: 'She brings it up once, in February, in front of the whole staff. “When you’ve got something I won’t like,” she says, “do it the way it was done on the twenty-eighth.” She doesn’t say who. Everyone knows who.' }, 'It’ll be a while before she stops asking “how sure?” twice.'],
     },
     {
       id: 'trusted', title: 'Walk with me', when: { all: [{ f: 'sure', is: 'bounded' }, { f: 'ticket', is: 'tell' }, { not: blamed }] },

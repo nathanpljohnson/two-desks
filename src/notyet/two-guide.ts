@@ -7,7 +7,7 @@ export const guide2: Guide<Fact2> = {
       'In January, Ruth Amsel died waiting for a hospital transfer.',
       'The hospital had turned nurse approvals off. Its vendor, Corvane, suggested it.',
       { when: { all: [{ f: 'after', is: 'never' }, { not: { f: 'ticket', is: 'tell' } }] }, text: 'The Senator got that wrong on air, and you never told her.' },
-      { when: { all: [{ f: 'after', is: 'never' }, { f: 'ticket', is: 'tell' }] }, text: 'The Senator got that wrong on air. You told her weeks later.' },
+      { when: { all: [{ f: 'after', is: 'never' }, { f: 'ticket', is: 'tell' }] }, text: 'The Senator got that wrong on air. The Ledger caught it.' },
       { when: { f: 'after', is: 'later' }, text: 'The Senator got that wrong on air. You told Priya, hours later.' },
       { when: { f: 'after', is: 'now' }, text: 'The Senator got that wrong on air. You told her right away.' },
       { when: { f: 'sure', is: 'hospital' }, text: 'The Senator blamed the hospital on camera, because you did.' },

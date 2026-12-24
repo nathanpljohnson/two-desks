@@ -201,7 +201,7 @@ export const scenes2: Scene<Fact2>[] = [
     options: [
       { id: 'take', label: 'Take it to the Senator and recommend yes. It’s only a study, but that bill is moving.', set: { tate: 'take' }, result: ['It’s done in a day. Rosa has her headline. The Senator reads section 22 twice.', { when: { f: 'advice', is: 'cosponsor' }, text: '“I signed in January for this?” she says. “It’s a study. I’ve asked for studies before. Do you know where they go?”', else: '“It’s a study,” she says. Yes. “I’ve asked for studies before. Do you know where they go?” She thinks about it, and signs on. “It’s a foot in the door,” she says. “Thanks for asking me.”' }, 'On Thursday the bill clears its committee, with Harlan in it. When you bring up the hospital bill on Friday, two different offices say to you, kindly, “Didn’t you get that already?”'] },
       { id: 'words', label: 'Turn down the study yourself, and ask them to add “or deployer” to their definitions instead.', set: { tate: 'words' }, result: ['She looks at the two words for a while. She’s good. She sees it. “That would cover, like, everyone,” she says. It would cover whoever puts the thing to work. That’s the idea.', 'She takes it back to her boss. The answer’s no, but it’s a no with a phone call, from a person with a title. They now know there’s a hole in their bill, and that you know where.', 'That night Senator Tate thanks your boss, in an elevator, for considering section 22. “Considering what?” the Senator asks you. You explain. “That was mine to turn down,” she says.'] },
-      { id: 'pass', label: 'Take it to the Senator and recommend no. A study would let people feel that this is finished.', set: { tate: 'pass' }, result: ['“Okay,” she says, puzzled. People don’t usually turn down a section.', '“You want me to turn down a free section?” the Senator asks. You explain. “Fine,” she says. On Thursday the bill clears its committee without Harlan in it. If yours stalls, there’s nothing else.'] },
+      { id: 'pass', label: 'Take it to the Senator and recommend no. A study would let people feel that this is finished.', set: { tate: 'pass' }, result: ['“You want me to turn down a free section?” the Senator asks. You explain. “Fine,” she says.', '“Okay,” says Senator Tate’s aide, puzzled, when you tell her. People don’t usually turn down a section. On Thursday the bill clears its committee without Harlan in it. If yours stalls, there’s nothing else.'] },
     ],
   },
   {
@@ -247,7 +247,9 @@ export const scenes2: Scene<Fact2>[] = [
       '“That’s how people will talk about it, whatever it’s called,” Rosa says. “And the daughter standing next to the Senator when we announce it on Monday. I’m not being cynical. It works because it’s true.”',
       { when: { f: 'promise', is: 'findout' }, text: 'You told Joanne Amsel in January that you’d find out what happened to her mother. You haven’t.' },
       { when: { f: 'promise', is: 'referred' }, text: 'In January you gave Joanne Amsel two phone numbers she already had.' },
-      { when: { any: [{ f: 'cJoanne', is: true }, { f: 'promise', is: 'friday' }] }, text: 'Joanne knows there’s a bill. She doesn’t know there’s a photograph.', else: 'As far as you know, nobody’s told her there’s a bill.' },
+      { when: { all: [{ f: 'cJoanne', is: true }, { not: { f: 'promise', is: 'friday' } }] }, text: 'Joanne knows there’s a bill. In February she asked you not to tell people it’s about her mother. She doesn’t know there’s a photograph.' },
+      { when: { f: 'promise', is: 'friday' }, text: 'Joanne knows there’s a bill. She doesn’t know there’s a photograph.' },
+      { when: { not: { any: [{ f: 'cJoanne', is: true }, { f: 'promise', is: 'friday' }] } }, text: 'As far as you know, nobody’s told her there’s a bill.' },
     ],
     ask: 'What do you tell Rosa?',
     options: [
@@ -268,7 +270,7 @@ export const scenes2: Scene<Fact2>[] = [
       'The state’s report came today. It’s nineteen pages, and you read all of it before you let yourself read the sentence.',
       '“The delay possibly contributed to the death.”',
       'That’s as close as anyone will ever get.',
-      { when: kept, text: 'There’s a line in the back thanking the companies for keeping complete records, “at the request of the state’s senator.” It’s on page seventeen. Nobody will ever quote it.', else: 'There’s a line on page seventeen. “Our review was limited by the loss of system records after January 31.” Nobody had asked the vendor to keep them.' },
+      { when: kept, text: 'There’s a line in the back thanking the companies for keeping complete records, “at the request of the state’s senator.” It’s on page seventeen. Nobody will ever quote it.', else: 'There’s a line on page seventeen. “Our review was limited because some system records were deleted after January 31.” Nobody had asked the vendor to keep them.' },
       { when: { f: 'line', is: 'named' }, text: 'On Wexmoor AI, it says only that the model “responded as expected to the information it was given.” In January, the Senator told Channel 9 that Wexmoor’s system had overruled the nurses.' },
       { when: { f: 'promise', is: 'findout' }, text: 'You told Joanne Amsel you’d find out what happened. This is what happened. Possibly.' },
       { when: { all: [{ f: 'promise', is: 'friday' }, { not: { f: 'ruth', is: 'use' } }] }, text: 'Tomorrow’s Friday. You call Joanne today instead. She’s read it. “‘Possibly,’” she says. “I’d give a student half marks for that.” Then she says, “But it’s true, isn’t it? I’d rather have the true one.”' },
