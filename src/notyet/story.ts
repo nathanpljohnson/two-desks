@@ -196,7 +196,7 @@ export const story: Story<Fact> = {
       id: 'gap', day: 'Tuesday, January 5', time: '5:40 p.m.', place: 'Priya’s doorway', title: 'The last line',
       docs: ['facts'],
       body: [
-        'Back up a few hours. It’s twenty to six, and the page hasn’t gone up to the Senator yet.',
+        { when: { any: [{ f: 'mDeath', is: true }, { f: 'mGrant', is: true }, { f: 'mNurse', is: true }, { f: 'mOthers', is: true }] }, text: 'Back up a few hours. It’s twenty to six, and the page hasn’t gone up to the Senator yet.', else: 'It’s twenty to six, and the page hasn’t gone up to the Senator yet.' },
         '“It needs a last line,” Priya says. “She’ll be asked how solid this is, and I’d like her to have an answer.”',
         'She holds the page out to you. There’s room for one sentence.',
       ],

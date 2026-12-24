@@ -132,7 +132,7 @@ export const guide: Guide<Fact> = {
     letterhead: 'The Senator wants an investigation out today, on letterhead that says CHAIRMAN.',
     hallway: 'A reporter is asking the Senator what’s first. He needs a line.',
     email: 'R., who works at Halcyon, has just offered you forty files.',
-    call: 'R. says October’s test came out much worse, and nobody was told.',
+    call: 'R. says October’s test came out much worse, and Halcyon never mentioned it.',
     rules: 'The old rule: no vote unless a member of the minority is there.',
     press: 'Frost has heard about the October test. She wants you to confirm it.',
   },

@@ -4,7 +4,7 @@ import type { Fact } from './story.ts'
 
 type Note = { text: string; after: string; known: Cond<Fact>; heard?: Cond<Fact> }
 
-const told: Cond<Fact> = { any: [{ f: 'reach', is: 'walk' }, { f: 'reach', is: 'text' }, { f: 'after', is: 'now' }, { f: 'after', is: 'later' }] }
+const told: Cond<Fact> = { any: [{ f: 'ticket', is: 'tell' }, { f: 'reach', is: 'walk' }, { f: 'reach', is: 'text' }, { f: 'after', is: 'now' }, { f: 'after', is: 'later' }] }
 
 const notes: Note[] = [
   { text: 'A nurse says the AI “overrode” staff. Nobody has explained the word.', after: 'morning', known: { f: 'mNurse', is: true } },

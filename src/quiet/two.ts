@@ -204,7 +204,7 @@ export const scenes2: Scene<Fact2>[] = [
         '“Thanks for the call,” he says. “We’ll be voting no.” He sounds tired, but he doesn’t sound surprised, and that’s what you were paying for.',
         { when: { f: 'dCount', is: true }, text: 'You’d talked to Senator Pruitt’s aide in March, so now you go and see him. He wants to be able to say he asked a hard question. You write him one. Twelve to ten. Halcyon has until April 26, and you haven’t promised anybody anything.', else: 'On Tuesday, Senator Pruitt, who’s on your side, isn’t in his seat. There’s a data center, somebody tells you. It takes the Chairman forty minutes in a hallway to get him back. Twelve to ten. Halcyon has until April 26, and Senator Pruitt has been promised help with a bridge.' },
       ] },
-      { id: 'talk', label: 'Keep negotiating. Halcyon’s coming on Thursday, and a subpoena now would sour the whole hearing.', set: { power: 'talk' }, result: ['“They’ve been negotiating since January,” says the Chairman, taking off his coat again. He isn’t wrong.', 'Halcyon’s lawyers are glad to keep talking. They offer to describe the email to you, over the phone, in general terms. It’s about scheduling, they say. You suppose it is.'] },
+      { id: 'talk', label: 'Keep negotiating. Halcyon’s coming on Thursday, and a subpoena now would sour the whole hearing.', set: { power: 'talk' }, result: [{ when: { f: 'final', is: 'drop' }, text: '“They’ve been negotiating since February,” says the Chairman, taking off his coat again. He isn’t wrong.', else: '“They’ve been negotiating since January,” says the Chairman, taking off his coat again. He isn’t wrong.' }, 'Halcyon’s lawyers are glad to keep talking. They offer to describe the email to you, over the phone, in general terms. It’s about scheduling, they say. You suppose it is.'] },
     ],
   },
   {
@@ -215,7 +215,7 @@ export const scenes2: Scene<Fact2>[] = [
       '“Every version of Meridian-4 that raised a concern was examined by an independent evaluator.”',
       { when: { f: 'panel', is: 'swap' }, text: 'Roth’s sent it to you as well, a minute later, as he’d said he would. “Is that true?” he’s written. “It reads like it isn’t.”' },
       { when: { f: 'bell', is: 'friendly' }, text: 'Priscilla Ong will be at the same table tomorrow. She tested one version. Halcyon chose it.' },
-      { when: { f: 'bell', is: 'informal' }, text: 'Priscilla Ong told you, in confidence, that she’d never heard of the October version.' },
+      { when: { f: 'bell', is: 'informal' }, text: 'Priscilla Ong told you, in confidence, that she didn’t know there’d been an October test until this January.' },
       { when: { f: 'bMarsh', is: true }, text: 'You do have a page that says otherwise, with two bars on it. “v3, Oct 14.” It’s been in your safe since January, when you promised Marsh you’d call her before describing it to anyone.', else: 'You do have a page that says otherwise, with two bars on it. “v3, Oct 14.” It’s been in your safe since January. You’re not to describe it to anyone without asking Marsh.' },
       { when: { f: 'dMarsh', is: true }, text: 'You think about the last time you called her, when you only wanted to know how R. was.' },
       'The Chairman’s opening statement goes to the printer at six.',
