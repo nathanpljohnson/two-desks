@@ -129,7 +129,7 @@ export const guide: Guide<Fact> = {
     ],
   },
   now: {
-    letterhead: 'He wants an investigation out today, on letterhead that says CHAIRMAN.',
+    letterhead: 'The Senator wants an investigation out today, on letterhead that says CHAIRMAN.',
     hallway: 'A reporter is asking the Senator what’s first. He needs a line.',
     email: 'R., who works at Halcyon, has just offered you forty files.',
     call: 'R. says October’s test came out much worse, and nobody was told.',
