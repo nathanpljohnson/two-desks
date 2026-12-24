@@ -87,7 +87,7 @@ const moments: Debriefing<Fact>['moments'] = [
     record: [
       { when: { f: 'ostrander', is: 'asked' }, text: 'You’d asked Ostrander exactly this on January 6, and you wrote down that he didn’t answer.' },
       { when: { f: 'ostrander', is: 'took' }, text: 'Ostrander’s tip was true, and it left out his own client.' },
-      { when: { f: 'line', is: 'named' }, text: 'She’d blamed Halden by name on January 4, because your line did.' },
+      { when: { f: 'line', is: 'named' }, text: 'She’d blamed Wexmoor by name on January 4, because your line did.' },
       { when: { f: 'ticket', is: 'tell' }, text: 'She had it before the reporter’s deadline, next to what she’d already said.' },
       { when: { f: 'ticket', is: 'comms' }, text: 'Her office’s statement went out before she’d seen it.' },
       { when: { f: 'ticket', is: 'hold' }, text: '“I have this and I haven’t confirmed it” would have taken one sentence.' },

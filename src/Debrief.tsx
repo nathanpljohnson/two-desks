@@ -51,12 +51,15 @@ export function Debrief({ pack, chapter, state, opened, top, onRestart, onStartO
         {e.reason && <p><b>Your reason:</b> {e.reason}</p>}
         {e.forecast && <p><b>You predicted:</b> {e.forecast.replace(/\.$/, '')}. {lines(state, forecasts[m.scene] ?? []).map(l => l.text).join(' ')}</p>}
         {lines(state, m.record ?? []).map(l => <p key={l.text}>{l.text}</p>)}
-        {m.views.map(v => (
-          <blockquote key={v.who}>
-            <cite>{v.who}{v.dissent ? ', who sees it differently' : ''}</cite>
-            <p>{v.text}</p>
-          </blockquote>
-        ))}
+        <details>
+          <summary>What former staff would say ({m.views.length})</summary>
+          {m.views.map(v => (
+            <blockquote key={v.who}>
+              <cite>{v.who}{v.dissent ? ', who sees it differently' : ''}</cite>
+              <p>{v.text}</p>
+            </blockquote>
+          ))}
+        </details>
       </section>
     )
   }

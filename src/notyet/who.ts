@@ -10,7 +10,7 @@ export const who: Who<Fact2>[] = [
     name: 'Senator Ada Calloway', match: ['Senator Ada Calloway', 'Senator Calloway', 'Sen. Calloway', 'CALLOWAY', 'Calloway'],
     is: 'The senator you work for. You advise, and she decides.',
     notes: [
-      { after: 'line', when: { f: 'line', is: 'named' }, text: 'She blamed Halden AI on Channel 9, using your line.' },
+      { after: 'line', when: { f: 'line', is: 'named' }, text: 'She blamed Wexmoor AI on Channel 9, using your line.' },
       { after: 'sure', when: { f: 'sure', is: 'hospital' }, text: 'She told the cameras it was the hospital, because you’d said so.' },
       { after: 'watching', text: 'She told reporters nurses approved every change. You had the memo and hadn’t said.' },
     ],
@@ -136,7 +136,7 @@ export const who: Who<Fact2>[] = [
     ],
   },
   {
-    name: 'Halden AI', match: ['Halden AI', 'Halden'],
+    name: 'Wexmoor AI', match: ['Wexmoor AI', 'Wexmoor'],
     is: 'The company that made the AI model Larkspur runs on. It didn’t sell Larkspur.',
     notes: [
       { after: 'line', when: { f: 'line', is: 'named' }, text: 'The Senator blamed it by name on Channel 9, using your line.' },
@@ -146,7 +146,7 @@ export const who: Who<Fact2>[] = [
   },
   {
     name: 'Larkspur', match: ['Larkspur'],
-    is: 'The hospital’s scheduling system. It ranks patients waiting to be moved, using Halden’s model.',
+    is: 'The hospital’s scheduling system. It ranks patients waiting to be moved, using Wexmoor’s model.',
     notes: [
       { after: 'memo', text: 'Nineteen other hospitals in the state use it.' },
       { after: 'nurse', text: 'It warned the hospital that its bed counts looked out of date.' },

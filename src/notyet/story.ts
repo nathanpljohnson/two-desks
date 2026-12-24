@@ -43,7 +43,7 @@ export const story: Story<Fact> = {
           ],
         },
         {
-          id: 'company', label: 'Call Halden, the company that made the AI, and ask what happened before anyone repeats it.', set: { family: 'late' },
+          id: 'company', label: 'Call Wexmoor, the company that made the AI, and ask what happened before anyone repeats it.', set: { family: 'late' },
           result: [
             'A very kind person takes your number. An even kinder person calls back at noon to say a statement is being prepared and that they can’t get ahead of it.',
             'At 1:30 Luis writes: “Still waiting on you about Joanne.” You tell him to go. He gets there at 3:50. She’s already had two calls from reporters.',
@@ -89,10 +89,10 @@ export const story: Story<Fact> = {
       },
       options: [
         {
-          id: 'named', label: '“Halden AI’s system overrode trained nurses, and a woman has died. I’m asking the company to explain how.”', set: { line: 'named' },
+          id: 'named', label: '“Wexmoor AI’s system overrode trained nurses, and a woman has died. I’m asking the company to explain how.”', set: { line: 'named' },
           result: [
-            'She says it well. It runs at five, at six, and on two national sites by nine, with Halden’s logo behind her shoulder.',
-            'Rosa sends you a heart. A Halden lobbyist you’ve never met sends you a very polite email asking what evidence the Senator is relying on.',
+            'She says it well. It runs at five, at six, and on two national sites by nine, with Wexmoor’s logo behind her shoulder.',
+            'Rosa sends you a heart. A Wexmoor lobbyist you’ve never met sends you a very polite email asking what evidence the Senator is relying on.',
             'You look for the sentence in the story that says the system did it. There’s a nurse who said so. You’d turned her into a finding.',
           ],
         },
@@ -153,21 +153,21 @@ export const story: Story<Fact> = {
       id: 'statement', day: 'Tuesday, January 5', time: '7:20 a.m.', place: 'The basement corridor, walking', title: 'Performed as designed',
       docs: ['halden'],
       body: [
-        'Halden’s statement lands while you’re between buildings. Your phone shows you the subject line of an email from Rosa: “so it WASN’T them??”',
-        'Priya’s text comes a second later: “One sentence on Halden for her morning note. She’ll read it in the car.”',
+        'Wexmoor’s statement lands while you’re between buildings. Your phone shows you the subject line of an email from Rosa: “so it WASN’T them??”',
+        'Priya’s text comes a second later: “One sentence on Wexmoor for her morning note. She’ll read it in the car.”',
       ],
       ask: 'Which sentence do you send?',
       options: [
         {
-          id: 'cleared', label: 'Halden’s preliminary review found that its model was not at fault. It says it will support its customer’s own review.', set: { halden: 'cleared' },
+          id: 'cleared', label: 'Wexmoor’s preliminary review found that its model was not at fault. It says it will support its customer’s own review.', set: { halden: 'cleared' },
           result: ['The Senator writes in the margin: “They reviewed themselves?” Then, below it, in different ink: “Doesn’t say that.”', 'She’s right. The statement says the model did what it was designed to do. It doesn’t say the design was right for a hospital, and it doesn’t mention the company that sold it to one.'],
         },
         {
-          id: 'narrow', label: 'Halden says its model performed as designed. It doesn’t mention Corvane’s product.', set: { halden: 'narrow' },
+          id: 'narrow', label: 'Wexmoor says its model performed as designed. It doesn’t mention Corvane’s product.', set: { halden: 'narrow' },
           result: ['The Senator underlines “doesn’t mention.” Priya forwards it to Rosa with no comment, which is Priya’s highest form of comment.'],
         },
         {
-          id: 'deny', label: 'Halden is denying responsibility. It says customers answer for how its models are set up and used.', set: { halden: 'deny' },
+          id: 'deny', label: 'Wexmoor is denying responsibility. It says customers answer for how its models are set up and used.', set: { halden: 'deny' },
           result: ['It’s a fair reading of the tone. The Senator asks you in the hall which sentence is the denial, and you both look for it.', '“They’d like me to hear one,” she says. “Tell me what it says, then tell me what it’s for. In that order.”'],
         },
       ],
@@ -184,7 +184,7 @@ export const story: Story<Fact> = {
       options: [
         { id: 'count', label: '212 transfers ran late from Friday to Sunday, by the hospital’s own count.', set: { mCount: true }, result: ['The size of it, from the people it embarrasses. That’s a number she can use anywhere.'] },
         { id: 'death', label: 'Ruth Amsel died Saturday with a transfer pending. No one has said the delay caused it.', set: { mDeath: true }, result: ['The Senator already knows the name. She circles “no one has said.”'] },
-        { id: 'haldenf', label: 'Halden’s statement covers only its own model.', set: { mHalden: true }, result: ['True, and she read it this morning. Priya puts a small question mark beside it.'] },
+        { id: 'haldenf', label: 'Wexmoor’s statement covers only its own model.', set: { mHalden: true }, result: ['True, and she read it this morning. Priya puts a small question mark beside it.'] },
         { id: 'billf', label: 'This spring’s big AI bill covers the largest model developers. It wouldn’t reach Corvane or the hospital.', set: { mBill: true }, result: ['“Huh,” Priya says, reading over your shoulder. “Everybody’s about to tell her that bill is the answer.”'] },
         { id: 'grant', label: 'In 2023 she signed a letter backing the grant that helped Tamarack buy Larkspur.', set: { mGrant: true }, result: ['You nearly left it out, because it isn’t about what happened. The Senator reads that line first. “I remember that letter,” she says. “I was proud of it.” She doesn’t thank you for putting it in, but she doesn’t look up for a while either.'] },
         { id: 'review', label: 'The state health department has opened a review, with no end date.', set: { mReview: true }, result: ['Useful. It tells her who can actually make the hospital answer. It isn’t her.'] },
@@ -315,9 +315,8 @@ export const story: Story<Fact> = {
         { when: { f: 'after', is: 'now' }, text: 'The Ledger is on the desk. The correction is in the fourth paragraph, in her words. She’s underlined it. You can’t tell if that’s good.' },
         { when: { f: 'mGrant', is: true }, text: '“Channel 9 found the grant letter,” she says. “I told them I’d signed it and I’d do it again, and I’d ask harder questions. I could say that because I’d had two days to think about it.”', else: '“Channel 9 found a letter I signed in 2023,” she says. “For the grant that bought the thing. I’d forgotten. They asked me on the steps.” She looks at you. “It was in your notes, Priya says. It just wasn’t on my page.”' },
         { when: { f: 'mBill', is: true }, text: '“Leadership’s called twice. They want my name on the big bill, because of Harlan. I told them it doesn’t cover Harlan. There was a very long silence.”', else: '“Leadership’s called twice. They want my name on the big AI bill, because of Harlan. They say it would have stopped this. Would it?” You tell her that it wouldn’t have, because it only covers companies that train the largest models. “That would’ve been good to have yesterday,” she says.' },
-        { when: { f: 'mOthers', is: true }, text: '“And I talked to the hospital association,” she says. “Nineteen hospitals. They won’t tell me how many had the check turned off. They said it in a way that means it isn’t none.”' },
+        { when: { f: 'mOthers', is: true }, text: '“And I called the hospital association,” she says. “They won’t tell me how many had the check turned off. So it isn’t none.”' },
         { when: { f: 'bState', is: true }, text: 'You have the state lawyer’s advice in your notes: get the logs kept, in writing, by everybody, including the vendor.' },
-        { when: { f: 'bJoanne', is: true }, text: 'At the bottom of your notes, in your own handwriting: “They told her she was next on the list.”' },
         'The lawyers who draft bills take individual senators last, so anything you start today won’t be a real bill for weeks. And nobody has asked Corvane to keep its logs.',
         '“So. Everybody wants me to do something. What do I do?”',
       ],
@@ -334,7 +333,7 @@ export const story: Story<Fact> = {
       },
       options: [
         { id: 'bill', label: 'Introduce a hospital AI safety bill Monday, while the whole state is watching.', set: { advice: 'bill' }, result: ['“What does it say?” she asks. You tell her it could require a human to approve every change. “They had that. They turned it off.”', 'She lets you start. It goes in the queue as four sentences. It comes back on Tuesday as nine questions, and you can answer two. But there’s a file now, with her name on it.'] },
-        { id: 'letter', label: 'Send letters today asking the hospital, Corvane, and Halden to keep their records and logs.', set: { advice: 'letter' }, result: ['She reads the draft twice and changes “demand” to “ask.” “I can’t demand,” she says. “I’m one senator, and I’m not a chair. They’ll know that. You should too.”', 'She signs three. It makes a small story on page six. There are three sets of lawyers now who can’t say nobody asked. There’s still no bill. She doesn’t want one drafted until they answer.'] },
+        { id: 'letter', label: 'Send letters today asking the hospital, Corvane, and Wexmoor to keep their records and logs.', set: { advice: 'letter' }, result: ['She reads the draft twice and changes “demand” to “ask.” “I can’t demand,” she says. “I’m one senator, and I’m not a chair. They’ll know that. You should too.”', 'She signs three. It makes a small story on page six. There are three sets of lawyers now who can’t say nobody asked. There’s still no bill. She doesn’t want one drafted until they answer.'] },
         { id: 'notyet', label: 'Not yet. Name what would change that: the logs, or the state’s first findings. Look again February 1.', set: { advice: 'notyet' }, result: ['She writes FEB 1 on last year’s calendar, crosses it out, and finds this year’s. “I can say ‘not yet’ if I can say what I’m waiting for,” she says. “People will put up with a date.”', 'A senator from the next state introduces a bill on Monday. It has a good name. Rosa sends you the link.'] },
         { id: 'cosponsor', label: 'Put her name on the big AI bill now, while leadership needs her, and ask them to add hospitals later.', set: { advice: 'cosponsor' }, result: ['“Later,” she says, tasting it. Leadership is delighted. They say adding hospitals is “absolutely part of the conversation.”', 'You ask which section. They say they’ll circle back. Her name goes out in a release at nine that night, above a quotation about Harlan that she hasn’t seen.'] },
       ],
@@ -349,10 +348,10 @@ export const story: Story<Fact> = {
         { when: { f: 'ostrander', is: 'took' }, text: 'You think about Neil Ostrander’s cup, turning a quarter turn. He’d told you to ask what the hospital switched off. He’d left out one thing.' },
         { when: { f: 'ostrander', is: 'refused' }, text: 'Neil Ostrander told you to ask what the hospital had switched off, and you told him you couldn’t take tips. He’d left out one thing.' },
         { when: { f: 'sure', is: 'hospital' }, text: 'On January 7, the Senator told the whole state it was the hospital, because you’d told her so, forty steps from the microphones: “This is on them.”' },
-        { when: { f: 'line', is: 'named' }, text: 'Halden’s lawyer has written, about what the Senator said on Channel 9 on January 4. Rosa has clipped it to the line you gave her.' },
+        { when: { f: 'line', is: 'named' }, text: 'Wexmoor’s lawyer has written, about what the Senator said on Channel 9 on January 4. Rosa has clipped it to the line you gave her.' },
         { when: { f: 'advice', is: 'letter' }, text: 'Under the ticket, the reporter has added a note: Corvane kept its support records “in response to a congressional request.” That was page six.' },
         { when: { f: 'wen', is: 'used' }, text: 'There’s a second question at the bottom of the reporter’s email. Is it correct that the Senator’s analysis was written by a fellow who’s paid by a foundation lobbying on AI?' },
-        { when: { f: 'halden', is: 'cleared' }, text: 'On January 5 you wrote that Halden was “not at fault.” Its statement never mentioned Corvane, and you’d turned that silence into an answer.' },
+        { when: { f: 'halden', is: 'cleared' }, text: 'On January 5 you wrote that Wexmoor was “not at fault.” Its statement never mentioned Corvane, and you’d turned that silence into an answer.' },
         { when: { f: 'promise', is: 'friday' }, text: 'You’ve called Joanne Amsel every Friday at four, mostly to say there was nothing. Tomorrow there’ll be something. She’ll have thoughts about “please rate your experience.”' },
         { when: { all: [{ f: 'promise', is: 'findout' }, { f: 'bJoanne', is: false }] }, text: 'You told Joanne Amsel you’d find out what happened. You haven’t called since, because you hadn’t.' },
         { when: { all: [{ f: 'promise', is: 'findout' }, { f: 'bJoanne', is: true }] }, text: 'You told Joanne Amsel you’d find out what happened. You haven’t called since January 6, because you hadn’t.' },

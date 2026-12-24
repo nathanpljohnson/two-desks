@@ -16,7 +16,7 @@ export const docs: Record<string, Doc> = {
       'Transfers between hospitals in the Tamarack Valley Health network ran hours late over the holiday weekend, and one patient died while waiting for a bed, according to two employees.',
       '“The AI overrode us,” said a nurse who asked not to be named because she is not allowed to speak to reporters. She said the scheduling system, called Larkspur, kept moving patients down the list.',
       'A hospital spokesperson confirmed “a software issue affecting transfers” and would not say more.',
-      'Larkspur is sold by Corvane Systems and runs on a model made by Halden AI. Neither company responded by deadline.',
+      'Larkspur is sold by Corvane Systems and runs on a model made by Wexmoor AI. Neither company responded by deadline.',
     ],
   },
   luis1: {
@@ -29,11 +29,11 @@ export const docs: Record<string, Doc> = {
     ],
   },
   halden: {
-    id: 'halden', kind: 'Statement', from: 'Halden AI, sent to reporters 7:02 a.m.', title: 'Statement on Tamarack Valley Health',
+    id: 'halden', kind: 'Statement', from: 'Wexmoor AI, sent to reporters 7:02 a.m.', title: 'Statement on Tamarack Valley Health',
     body: [
       'Our hearts are with everyone affected by the events at Tamarack Valley Health.',
-      'We have completed a preliminary review. The Halden model used in this deployment performed as designed.',
-      'Halden provides general-purpose models to business customers, who are responsible for how those models are configured and used in their own products.',
+      'We have completed a preliminary review. The Wexmoor model used in this deployment performed as designed.',
+      'Wexmoor provides general-purpose models to business customers, who are responsible for how those models are configured and used in their own products.',
       'We will support our customer’s review in any way that is appropriate.',
     ],
   },
@@ -42,7 +42,7 @@ export const docs: Record<string, Doc> = {
     body: [
       'Hospital, on the record: 212 transfers late, Friday to Sunday.',
       'Luis, from the county record: Ruth Amsel died Saturday morning with a transfer pending. Nobody has said why it was late, or whether that mattered.',
-      'Halden’s statement covers Halden’s model. It does not mention Corvane.',
+      'Wexmoor’s statement covers Wexmoor’s model. It does not mention Corvane.',
       'Corvane’s website: Larkspur is used by 19 other hospitals in the state.',
       'The big AI bill this spring covers only companies that train the very largest models.',
       'Old file: in 2023 the Senator signed a letter supporting a rural health technology grant. Tamarack used part of it to buy Larkspur.',

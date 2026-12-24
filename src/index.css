@@ -138,6 +138,8 @@ fieldset > .again { padding: 8px 12px 0; }
 .debrief summary::before { content: '[+]'; margin-right: 12px; }
 .debrief [open] > summary::before { content: '[-]'; }
 .debrief details section { padding-bottom: 24px; }
+.debrief .moment details { border-top: 0; color: var(--ink2); }
+.debrief .moment blockquote { margin-bottom: 16px; color: var(--ink); }
 
 .stage { background: var(--ink); border: 3px solid var(--ink); }
 .stage canvas { display: block; width: 100%; max-width: 540px; margin: 0 auto; image-rendering: pixelated; }
